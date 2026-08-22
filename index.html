@@ -5,10 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ENTERSOFT | منصة خدمات الأعمال المتكاملة </title>
 <link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/examples/jsm/loaders/GLTFLoader.js": "https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"
+  }
+}
+</script>
+<style>
+/* 3D Logo Styles */
+#logo-canvas {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+#logo-canvas.loaded {
+  opacity: 1;
+}
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 9rem 1.5rem 4rem;
+  overflow: hidden;
+  z-index: 10;
+}
+.hero-content-wrapper {
+  position: relative;
+  z-index: 20;
+  pointer-events: none;
+}
+.hero-content-wrapper > * {
+  pointer-events: auto;
+}
+</style>
 <script>document.documentElement.classList.add('js');</script>
 <noscript><style>.reveal-blur{opacity:1!important;filter:none!important;transform:none!important}.hero-slide{display:block!important}</style></noscript>
 </head>
 <body>
+<canvas id="logo-canvas"></canvas>
 
 <nav class="nav-fixed"><div class="nav-inner">
   <a href="index.html" class="flex items-center gap-3">
@@ -39,41 +83,43 @@
     <div class="bg-gradient-radial absolute inset-0"></div>
   </div>
 
-  <div class="hero-grid" style="text-align:center">
-    <div style="grid-column:1/-1; display:flex; flex-direction:column; align-items:center">
+  <div class="hero-content-wrapper">
+    <div class="hero-grid" style="text-align:center">
+      <div style="grid-column:1/-1; display:flex; flex-direction:column; align-items:center">
 
-      <div class="mb-6 reveal-blur">
-        <span class="badge badge-emerald">
-          <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
-          ابدأ صح
-        </span>
+        <div class="mb-6 reveal-blur">
+          <span class="badge badge-emerald">
+            <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+            ابدأ صح
+          </span>
+        </div>
+
+        <div class="hero-slide active">
+          <h1 class="hero-title">مستقبل الأعمال<br><span class="text-gradient-brown">يبدأ من هنا</span></h1>
+          <p class="hero-subtitle" style="margin-inline:auto">أسس شركتك وابدأ نشاطك بأقل جهد وتكلفة. منظومة متكاملة من التأسيس القانوني إلى التسويق الرقمي والبرمجة.</p>
+          <div class="hero-buttons" style="justify-content:center"><a href="contact.html" class="btn btn-gradient-emerald btn-xl">ابدأ رحلتك الآن</a><a href="services.html" class="btn btn-secondary btn-xl">استعرض الخدمات</a></div>
+        </div>
+
+        <div class="hero-slide">
+          <h1 class="hero-title">حلول شاملة<br><span class="text-gradient-brown">لنمو شركتك</span></h1>
+          <p class="hero-subtitle" style="margin-inline:auto">من استخراج السجل التجاري إلى التسويق الرقمي — كل ما يحتاجه مشروعك تحت سقف واحد.</p>
+          <div class="hero-buttons" style="justify-content:center"><a href="services.html" class="btn btn-gradient-emerald btn-xl">اكتشف الحلول</a><a href="pricing.html" class="btn btn-secondary btn-xl">خطط الأسعار</a></div>
+        </div>
+
+        <div class="hero-slide">
+          <h1 class="hero-title">خبراء بجانبك<br><span class="text-gradient-brown">في كل خطوة</span></h1>
+          <p class="hero-subtitle" style="margin-inline:auto">فريق من المحاسبين والقانونيين والمطورين لدعم أعمالك وحماية ملفك الضريبي.</p>
+          <div class="hero-buttons" style="justify-content:center"><a href="about.html" class="btn btn-gradient-emerald btn-xl">اعرف المزيد عنا</a><a href="https://wa.me/201159844677" class="btn btn-secondary btn-xl">تواصل عبر واتساب</a></div>
+        </div>
+
+        <div class="stats-grid reveal-blur transition-delay-200" style="max-width:900px;width:100%">
+          <div class="stat-card"><div class="stat-number" data-counter data-target="150" data-prefix="+">0</div><div class="stat-label">شركة ناشئة</div></div>
+          <div class="stat-card"><div class="stat-number" data-counter data-target="100" data-suffix="%">0</div><div class="stat-label">تغطية قانونية</div></div>
+          <div class="stat-card"><div class="stat-number" data-counter data-target="10" data-prefix="+">0</div><div class="stat-label">سنوات خبرة</div></div>
+          <div class="stat-card"><div class="stat-number">24/7</div><div class="stat-label">دعم مستمر</div></div>
+        </div>
+
       </div>
-
-      <div class="hero-slide active">
-        <h1 class="hero-title">مستقبل الأعمال<br><span class="text-gradient-brown">يبدأ من هنا</span></h1>
-        <p class="hero-subtitle" style="margin-inline:auto">أسس شركتك وابدأ نشاطك بأقل جهد وتكلفة. منظومة متكاملة من التأسيس القانوني إلى التسويق الرقمي والبرمجة.</p>
-        <div class="hero-buttons" style="justify-content:center"><a href="contact.html" class="btn btn-gradient-emerald btn-xl">ابدأ رحلتك الآن</a><a href="services.html" class="btn btn-secondary btn-xl">استعرض الخدمات</a></div>
-      </div>
-
-      <div class="hero-slide">
-        <h1 class="hero-title">حلول شاملة<br><span class="text-gradient-brown">لنمو شركتك</span></h1>
-        <p class="hero-subtitle" style="margin-inline:auto">من استخراج السجل التجاري إلى التسويق الرقمي — كل ما يحتاجه مشروعك تحت سقف واحد.</p>
-        <div class="hero-buttons" style="justify-content:center"><a href="services.html" class="btn btn-gradient-emerald btn-xl">اكتشف الحلول</a><a href="pricing.html" class="btn btn-secondary btn-xl">خطط الأسعار</a></div>
-      </div>
-
-      <div class="hero-slide">
-        <h1 class="hero-title">خبراء بجانبك<br><span class="text-gradient-brown">في كل خطوة</span></h1>
-        <p class="hero-subtitle" style="margin-inline:auto">فريق من المحاسبين والقانونيين والمطورين لدعم أعمالك وحماية ملفك الضريبي.</p>
-        <div class="hero-buttons" style="justify-content:center"><a href="about.html" class="btn btn-gradient-emerald btn-xl">اعرف المزيد عنا</a><a href="https://wa.me/201159844677" class="btn btn-secondary btn-xl">تواصل عبر واتساب</a></div>
-      </div>
-
-      <div class="stats-grid reveal-blur transition-delay-200" style="max-width:900px;width:100%">
-        <div class="stat-card"><div class="stat-number" data-counter data-target="150" data-prefix="+">0</div><div class="stat-label">شركة ناشئة</div></div>
-        <div class="stat-card"><div class="stat-number" data-counter data-target="100" data-suffix="%">0</div><div class="stat-label">تغطية قانونية</div></div>
-        <div class="stat-card"><div class="stat-number" data-counter data-target="10" data-prefix="+">0</div><div class="stat-label">سنوات خبرة</div></div>
-        <div class="stat-card"><div class="stat-number">24/7</div><div class="stat-label">دعم مستمر</div></div>
-      </div>
-
     </div>
   </div>
 </section>
@@ -234,7 +280,140 @@
   var ca=document.querySelector('.cookie-accept'),cd=document.querySelector('.cookie-decline');
   if(ca)ca.onclick=function(){localStorage.setItem('cookieConsent','1');cb.classList.remove('visible');};
   if(cd)cd.onclick=function(){localStorage.setItem('cookieConsent','0');cb.classList.remove('visible');};
+
+// 3D Logo Animation with Three.js
+(function(){
+  const canvas = document.getElementById('logo-canvas');
+  if(!canvas) return;
+  
+  // Wait for Three.js to load from importmap
+  setTimeout(async function init3D() {
+    try {
+      const THREE = await import('three');
+      const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+      
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x000000);
+      scene.fog = new THREE.FogExp2(0x000000, 0.02);
+      
+      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0, 8);
+      
+      const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.5;
+      
+      // Lighting - Dramatic white/gray setup
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+      scene.add(ambientLight);
+      
+      const keyLight = new THREE.SpotLight(0xffffff, 15.0);
+      keyLight.position.set(5, 8, 5);
+      keyLight.angle = Math.PI / 4;
+      keyLight.penumbra = 0.9;
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.width = 2048;
+      keyLight.shadow.mapSize.height = 2048;
+      scene.add(keyLight);
+      
+      const rimLight = new THREE.DirectionalLight(0xe8f4f8, 8.0);
+      rimLight.position.set(-6, 4, -5);
+      scene.add(rimLight);
+      
+      const fillLight = new THREE.DirectionalLight(0xf5f5f5, 1.2);
+      fillLight.position.set(-3, -5, 3);
+      scene.add(fillLight);
+      
+      let model = null;
+      let mixer = null;
+      const clock = new THREE.Clock();
+      
+      const loader = new GLTFLoader();
+      loader.load(
+        'ener-soft-logo-3d.glb',
+        (gltf) => {
+          model = gltf.scene;
+          scene.add(model);
+          
+          // Apply white/gray material to all meshes
+          model.traverse((child) => {
+            if (child.isMesh) {
+              child.castShadow = true;
+              child.receiveShadow = true;
+              // Create gradient material from white to gray
+              child.material = new THREE.MeshStandardMaterial({
+                color: 0xffffff,
+                roughness: 0.35,
+                metalness: 0.85,
+                flatShading: false
+              });
+            }
+          });
+          
+          // Auto-scale model
+          const box = new THREE.Box3().setFromObject(model);
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z);
+          const scale = 6 / (maxDim > 0.0001 ? maxDim : 1);
+          model.scale.setScalar(scale);
+          
+          // Center model
+          box.setFromObject(model);
+          const center = box.getCenter(new THREE.Vector3());
+          model.position.sub(center);
+          
+          // Show canvas when loaded
+          canvas.classList.add('loaded');
+          
+          if (gltf.animations && gltf.animations.length > 0) {
+            mixer = new THREE.AnimationMixer(model);
+            gltf.animations.forEach((clip) => { mixer.clipAction(clip).play(); });
+          }
+        },
+        undefined,
+        (error) => { console.error('Error loading logo:', error); }
+      );
+      
+      // Mouse interaction
+      let mouseX = 0, mouseY = 0;
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      });
+      
+      // Resize handler
+      function onResize() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+      window.addEventListener('resize', onResize);
+      
+      // Animation loop
+      function animate() {
+        requestAnimationFrame(animate);
+        const delta = clock.getDelta();
+        
+        if (mixer) mixer.update(delta);
+        
+        if (model) {
+          // Smooth rotation
+          model.rotation.y += 0.003;
+          model.rotation.x = mouseY * 0.15;
+          model.rotation.z = mouseX * 0.05;
+        }
+        
+        renderer.render(scene, camera);
+      }
+      animate();
+    } catch (err) {
+      console.error('Three.js initialization error:', err);
+    }
+  }, 100);
 })();
+
 </script>
 </body>
 </html>

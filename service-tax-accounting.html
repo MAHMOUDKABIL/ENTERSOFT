@@ -7,9 +7,23 @@
   <title>الضرائب والمحاسبة | ENTERSOFT - حصانة ضريبية كاملة</title>
   
   <link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/examples/jsm/loaders/GLTFLoader.js": "https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"
+  }
+}
+</script>
+<style>
+#logo-canvas{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity 2s ease}
+#logo-canvas.loaded{opacity:1}
+.hero-section,.main-hero{position:relative;z-index:10}
+</style>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
 </head>
 <body>
+<canvas id="logo-canvas"></canvas>
 
  
   </div>
@@ -618,5 +632,118 @@
   </div>
 
   <script src="script.js"></script>
+
+<script type="module">
+(async function(){
+  try {
+    const THREE = await import('three');
+    const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+    
+    const canvas = document.getElementById('logo-canvas');
+    if(!canvas) return;
+    
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x000000);
+    scene.fog = new THREE.FogExp2(0x000000, 0.02);
+    
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 8);
+    
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.5;
+    
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+    scene.add(ambientLight);
+    
+    const keyLight = new THREE.SpotLight(0xffffff, 15.0);
+    keyLight.position.set(5, 8, 5);
+    keyLight.angle = Math.PI / 4;
+    keyLight.penumbra = 0.9;
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 2048;
+    keyLight.shadow.mapSize.height = 2048;
+    scene.add(keyLight);
+    
+    const rimLight = new THREE.DirectionalLight(0xe8f4f8, 8.0);
+    rimLight.position.set(-6, 4, -5);
+    scene.add(rimLight);
+    
+    const fillLight = new THREE.DirectionalLight(0xf5f5f5, 1.2);
+    fillLight.position.set(-3, -5, 3);
+    scene.add(fillLight);
+    
+    let model = null, mixer = null;
+    const clock = new THREE.Clock();
+    
+    const loader = new GLTFLoader();
+    loader.load('ener-soft-logo-3d.glb', (gltf) => {
+      model = gltf.scene;
+      scene.add(model);
+      
+      model.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+          child.material = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            roughness: 0.35,
+            metalness: 0.85,
+            flatShading: false
+          });
+        }
+      });
+      
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z);
+      const scale = 6 / (maxDim > 0.0001 ? maxDim : 1);
+      model.scale.setScalar(scale);
+      
+      box.setFromObject(model);
+      const center = box.getCenter(new THREE.Vector3());
+      model.position.sub(center);
+      
+      canvas.classList.add('loaded');
+      
+      if (gltf.animations && gltf.animations.length > 0) {
+        mixer = new THREE.AnimationMixer(model);
+        gltf.animations.forEach((clip) => { mixer.clipAction(clip).play(); });
+      }
+    }, undefined, (error) => { console.error('Error:', error); });
+    
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+    
+    function onResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+    window.addEventListener('resize', onResize);
+    
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = clock.getDelta();
+      if (mixer) mixer.update(delta);
+      if (model) {
+        model.rotation.y += 0.003;
+        model.rotation.x = mouseY * 0.15;
+        model.rotation.z = mouseX * 0.05;
+      }
+      renderer.render(scene, camera);
+    }
+    animate();
+  } catch (err) {
+    console.error('3D Error:', err);
+  }
+})();
+</script>
+
 </body>
 </html>

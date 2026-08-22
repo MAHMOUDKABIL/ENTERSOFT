@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENTERSOFT | منصة خدمات الأعمال المتكاملة</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/examples/jsm/loaders/GLTFLoader.js": "https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"
+  }
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Italiana&family=Outfit:wght@300;400;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+
+html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    min-height: 900vh;
+    color: #ffffff;
+    overflow-x: hidden;
+    cursor: none;
+}
+
+* { cursor: none !important; }
+
+::-webkit-scrollbar { display: none; width: 0; }
+
+#webgl {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 1;
+    outline: none;
+}
+
+/* Custom Cursor */
+.cursor-inner {
+    position: fixed; top: 0; left: 0;
+    width: 8px; height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 20px #10b981, 0 0 40px #10b981;
+}
+
+.cursor-outer {
+    position: fixed; top: 0; left: 0;
+    width: 50px; height: 50px;
+    border: 2px solid rgba(16, 185, 129, 0.5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9998;
+    transition: width 0.3s, height 0.3s, background 0.3s;
+}
+
+/* Navigation */
+.nav-fixed {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 20px 40px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%);
+}
+
+.nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+}
+
+.brand-logo-3d {
+    font-family: 'Italiana', serif;
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #10b981 0%, #34d399 50%, #10b981 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #10b981;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #10b981;
+    transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 30px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+}
+
+.contact-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.6);
+}
+
+/* Hero Section Overlay */
+.hero-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100vh;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 40px;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 30px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.hero-badge-dot {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+.hero-title {
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #ffffff 0%, #e5e7eb 50%, #ffffff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 60px rgba(255, 255, 255, 0.3);
+}
+
+.hero-title span {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 40px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 40px;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.5);
+    pointer-events: auto;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 50px rgba(16, 185, 129, 0.7);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 40px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 40px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+    pointer-events: auto;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+/* Scroll Progress */
+.scroll-progress-container {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    gap: 8px;
+}
+
+.scroll-progress-item {
+    width: 4px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.scroll-progress-fill {
+    width: 100%;
+    height: 0%;
+    background: #10b981;
+    border-radius: 2px;
+    transition: height 0.3s;
+}
+
+/* Stats Section */
+.stats-section {
+    position: fixed;
+    bottom: 100px;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.stat-item {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.stat-item.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stat-number {
+    font-size: 48px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 8px;
+}
+
+/* Services Preview */
+.services-preview {
+    position: fixed;
+    top: 50%;
+    left: 60px;
+    transform: translateY(-50%);
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+
+.services-preview.active {
+    opacity: 1;
+}
+
+.service-preview-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(20px);
+    max-width: 350px;
+    transform: translateX(-50px);
+    transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.service-preview-item.active {
+    transform: translateX(0);
+}
+
+.service-preview-number {
+    font-size: 12px;
+    color: #10b981;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.service-preview-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.service-preview-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* CTA Section */
+.cta-section {
+    position: fixed;
+    top: 50%;
+    right: 60px;
+    transform: translateY(-50%);
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s;
+    max-width: 400px;
+    text-align: right;
+}
+
+.cta-section.active {
+    opacity: 1;
+}
+
+.cta-title {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #e5e7eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cta-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 30px;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+    pointer-events: auto;
+}
+
+/* Particles Container */
+.particles-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.spark {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #10b981;
+    border-radius: 50%;
+    opacity: 0;
+    animation: spark-rise 3s infinite;
+}
+
+@keyframes spark-rise {
+    0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(80vh) scale(1);
+    }
+    80% {
+        opacity: 1;
+        transform: translateY(20vh) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(0) scale(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .hero-title { font-size: 56px; }
+    .services-preview { display: none; }
+    .cta-section { display: none; }
+    .stats-grid { gap: 30px; }
+    .stat-number { font-size: 36px; }
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-title { font-size: 40px; }
+    .hero-subtitle { font-size: 16px; }
+    .stats-grid { flex-wrap: wrap; gap: 20px; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+<canvas id="logo-canvas"></canvas>
+
+<!-- Custom Cursor -->
+<div class="cursor-inner"></div>
+<div class="cursor-outer"></div>
+
+<!-- WebGL Canvas -->
+<canvas id="webgl"></canvas>
+
+<!-- Particles -->
+<div class="particles-container" id="particles"></div>
+
+<!-- Navigation -->
+<nav class="nav-fixed">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+            <span class="brand-logo-3d">ENTERSOFT</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link active">الرئيسية</a>
+            <a href="services.html" class="nav-link">الخدمات</a>
+            <a href="about.html" class="nav-link">من نحن</a>
+            <a href="calculator.html" class="nav-link">أداة التوفير</a>
+            <a href="pricing.html" class="nav-link">الأسعار</a>
+            <a href="faq.html" class="nav-link">الأسئلة الشائعة</a>
+            <a href="contact.html" class="nav-link">اتصل بنا</a>
+        </div>
+        <a href="contact.html" class="contact-btn">
+            استشارة مجانية
+            <span>←</span>
+        </a>
+    </div>
+</nav>
+
+<!-- Hero Overlay -->
+<div class="hero-overlay">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            ابدأ صح
+        </div>
+        <h1 class="hero-title">
+            مستقبل الأعمال<br>
+            <span>يبدأ من هنا</span>
+        </h1>
+        <p class="hero-subtitle">
+            أسس شركتك وابدأ نشاطك بأقل جهد وتكلفة. منظومة متكاملة من التأسيس القانوني إلى التسويق الرقمي والبرمجة.
+        </p>
+        <div class="hero-buttons">
+            <a href="contact.html" class="btn-primary">
+                ابدأ رحلتك الآن
+                <span>→</span>
+            </a>
+            <a href="services.html" class="btn-secondary">
+                استعرض الخدمات
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section">
+    <div class="stats-grid">
+        <div class="stat-item" data-stat="1">
+            <div class="stat-number">+150</div>
+            <div class="stat-label">شركة ناشئة</div>
+        </div>
+        <div class="stat-item" data-stat="2">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">تغطية قانونية</div>
+        </div>
+        <div class="stat-item" data-stat="3">
+            <div class="stat-number">+10</div>
+            <div class="stat-label">سنوات خبرة</div>
+        </div>
+        <div class="stat-item" data-stat="4">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">دعم مستمر</div>
+        </div>
+    </div>
+</div>
+
+<!-- Services Preview -->
+<div class="services-preview" id="services-preview">
+    <div class="service-preview-item" data-service="1">
+        <div class="service-preview-number">01 / 05</div>
+        <h3 class="service-preview-title">تأسيس الشركات</h3>
+        <p class="service-preview-desc">استخراج السجل التجاري والبطاقة الضريبية، وتأسيس كافة الكيانات القانونية بخطوات مدروسة وسريعة.</p>
+    </div>
+    <div class="service-preview-item" data-service="2">
+        <div class="service-preview-number">02 / 05</div>
+        <h3 class="service-preview-title">المكاتب الافتراضية</h3>
+        <p class="service-preview-desc">عنوان قانوني فاخر في قلب الإسماعيلية. عقود إيجار موثقة لاستقبال المعاينات ولجان الضرائب.</p>
+    </div>
+    <div class="service-preview-item" data-service="3">
+        <div class="service-preview-number">03 / 05</div>
+        <h3 class="service-preview-title">الضرائب والمحاسبة</h3>
+        <p class="service-preview-desc">إمساك دفاتر منتظم، تقديم إقرارات ضريبة القيمة المضافة والدخل، وتمثيل قانوني أمام مصلحة الضرائب.</p>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="cta-section" id="cta-section">
+    <h2 class="cta-title">حلول شاملة<br>لنمو شركتك</h2>
+    <p class="cta-desc">من استخراج السجل التجاري إلى التسويق الرقمي — كل ما يحتاجه مشروعك تحت سقف واحد.</p>
+    <div class="cta-buttons">
+        <a href="services.html" class="btn-primary">اكتشف الحلول</a>
+        <a href="pricing.html" class="btn-secondary">خطط الأسعار</a>
+    </div>
+</div>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress-container">
+    <div class="scroll-progress-item"><div class="scroll-progress-fill" id="progress-1"></div></div>
+    <div class="scroll-progress-item"><div class="scroll-progress-fill" id="progress-2"></div></div>
+    <div class="scroll-progress-item"><div class="scroll-progress-fill" id="progress-3"></div></div>
+    <div class="scroll-progress-item"><div class="scroll-progress-fill" id="progress-4"></div></div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+
+// Globals
+const canvas = document.querySelector('#webgl');
+let scene, camera, renderer;
+let logoModel;
+let modelPivot;
+let mixer;
+const clock = new THREE.Clock();
+let currentScroll = 0;
+
+let mouseX = 0, mouseY = 0, targetMouseX = 0, targetMouseY = 0;
+let cursorX = window.innerWidth / 2, cursorY = window.innerHeight / 2;
+let outerCursorX = window.innerWidth / 2, outerCursorY = window.innerHeight / 2;
+
+let bgMaterial;
+const shaderUniforms = {
+    uTime: { value: 0 },
+    uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+    uMouse: { value: new THREE.Vector2(0, 0) },
+    uScroll: { value: 0 }
+};
+
+let sparkParticles;
+const sparkCount = 500;
+const sparkData = [];
+
+const sizes = { width: window.innerWidth, height: window.innerHeight };
+
+// Scene Setup
+scene = new THREE.Scene();
+scene.background = new THREE.Color('#000000');
+scene.fog = new THREE.FogExp2('#000000', 0.015);
+
+camera = new THREE.PerspectiveCamera(50, sizes.width / sizes.height, 0.1, 100);
+camera.position.set(0, 0.5, 4.0);
+scene.add(camera);
+
+createBackgroundShader();
+
+renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    antialias: true,
+    alpha: false,
+    powerPreference: "high-performance"
+});
+renderer.setSize(sizes.width, sizes.height);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 2.5;
+
+// Lighting
+const ambientLight = new THREE.AmbientLight('#ffffff', 0.15);
+scene.add(ambientLight);
+
+const keyLight = new THREE.SpotLight('#ffffff', 20.0);
+keyLight.position.set(5, 7, 4);
+keyLight.angle = Math.PI / 4;
+keyLight.penumbra = 0.9;
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.width = 2048;
+keyLight.shadow.mapSize.height = 2048;
+keyLight.shadow.camera.near = 1.0;
+keyLight.shadow.camera.far = 15;
+keyLight.shadow.bias = -0.001;
+scene.add(keyLight);
+
+const rimLight = new THREE.DirectionalLight('#10b981', 12.0);
+rimLight.position.set(-5, 3, -4);
+scene.add(rimLight);
+
+const fillLight = new THREE.DirectionalLight('#34d399', 1.2);
+fillLight.position.set(-2, -4, 2);
+scene.add(fillLight);
+
+// Spark Texture
+function createSparkTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 16; canvas.height = 16;
+    const ctx = canvas.getContext('2d');
+    const gradient = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
+    gradient.addColorStop(0, 'rgba(16, 185, 129, 1)');
+    gradient.addColorStop(0.3, 'rgba(52, 211, 153, 0.8)');
+    gradient.addColorStop(0.7, 'rgba(16, 185, 129, 0.3)');
+    gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 16, 16);
+    return new THREE.CanvasTexture(canvas);
+}
+
+// Create Sparks
+function createSparks() {
+    const geometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(sparkCount * 3);
+    const colors = new Float32Array(sparkCount * 3);
+
+    for (let i = 0; i < sparkCount; i++) {
+        const x = (Math.random() - 0.5) * 8;
+        const y = (Math.random() - 0.5) * 6;
+        const z = (Math.random() - 0.5) * 8;
+        positions[i * 3] = x;
+        positions[i * 3 + 1] = y;
+        positions[i * 3 + 2] = z;
+
+        if (Math.random() < 0.7) {
+            colors[i * 3] = 0.06;
+            colors[i * 3 + 1] = 0.73;
+            colors[i * 3 + 2] = 0.51;
+        } else {
+            colors[i * 3] = 0.2;
+            colors[i * 3 + 1] = 0.83;
+            colors[i * 3 + 2] = 0.6;
+        }
+
+        sparkData.push({
+            speedX: (Math.random() - 0.5) * 0.5,
+            speedY: 0.2 + Math.random() * 0.4,
+            speedZ: (Math.random() - 0.5) * 0.5,
+            swaySpeed: 0.5 + Math.random() * 1.5,
+            swayRadius: 0.05 + Math.random() * 0.2,
+            phase: Math.random() * Math.PI * 2
+        });
+    }
+
+    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+    const material = new THREE.PointsMaterial({
+        size: 0.03,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        map: createSparkTexture()
+    });
+
+    sparkParticles = new THREE.Points(geometry, material);
+    scene.add(sparkParticles);
+}
+
+// Load 3D Logo Model
+function loadLogoModel() {
+    const loader = new GLTFLoader();
+    loader.load(
+        'ener-soft-logo-3d.glb',
+        (gltf) => {
+            logoModel = gltf.scene;
+
+            modelPivot = new THREE.Group();
+            scene.add(modelPivot);
+            modelPivot.add(logoModel);
+
+            logoModel.traverse((child) => {
+                if (child.isMesh) {
+                    child.castShadow = true;
+                    child.receiveShadow = true;
+                    if (child.material) {
+                        child.material.roughness = 0.3;
+                        child.material.metalness = 0.95;
+                        child.material.flatShading = false;
+                        if (child.material.map) {
+                            child.material.map.anisotropy = 16;
+                        }
+                    }
+                }
+            });
+
+            if (gltf.animations && gltf.animations.length > 0) {
+                mixer = new THREE.AnimationMixer(logoModel);
+                gltf.animations.forEach((clip) => { mixer.clipAction(clip).play(); });
+            }
+
+            // Scale and center
+            const boxInitial = new THREE.Box3().setFromObject(logoModel);
+            const sizeInitial = boxInitial.getSize(new THREE.Vector3());
+            const maxDim = Math.max(sizeInitial.x, sizeInitial.y, sizeInitial.z);
+            const targetScale = 2.5 / (maxDim > 0.0001 ? maxDim : 1);
+            logoModel.scale.setScalar(targetScale);
+
+            logoModel.updateMatrixWorld(true);
+
+            const boxScaled = new THREE.Box3().setFromObject(logoModel);
+            const centerScaled = boxScaled.getCenter(new THREE.Vector3());
+
+            logoModel.position.sub(centerScaled);
+            modelPivot.position.y = 0;
+        },
+        undefined,
+        (error) => { console.error('Error loading logo model:', error); }
+    );
+}
+
+// Background Shader
+function createBackgroundShader() {
+    const vertexShader = `
+        varying vec2 vUv;
+        void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+    `;
+
+    const fragmentShader = `
+        varying vec2 vUv;
+        uniform float uTime;
+        uniform vec2 uResolution;
+        uniform vec2 uMouse;
+        uniform float uScroll;
+
+        float hash(float n) { return fract(sin(n) * 43758.5453123); }
+        float noise(in vec3 x) {
+            vec3 p = floor(x);
+            vec3 f = fract(x);
+            f = f*f*(3.0-2.0*f);
+            float n = p.x + p.y*57.0 + 113.0*p.z;
+            return mix(mix(mix(hash(n+  0.0), hash(n+  1.0), f.x),
+                           mix(hash(n+ 57.0), hash(n+ 58.0), f.x), f.y),
+                       mix(mix(hash(n+113.0), hash(n+114.0), f.x),
+                           mix(hash(n+170.0), hash(n+171.0), f.x), f.y), f.z);
+        }
+
+        void main() {
+            vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution.xy) / uResolution.y;
+            float aspect = uResolution.x / uResolution.y;
+            
+            float time = uTime * 0.1;
+            float scroll = uScroll;
+            
+            float angle1 = 0.6;
+            float angle2 = -0.7;
+            float angle3 = 1.2;
+            
+            float freq1 = 2.4;
+            float freq2 = 3.2;
+            float freq3 = 4.0;
+            
+            vec2 warpedUv = uv;
+            float scrollDeform = scroll * 5.0;
+            
+            warpedUv.x += sin(uv.y * 2.5 + time * 0.2 + scrollDeform) * 0.35;
+            warpedUv.y += cos(uv.x * 2.5 - time * 0.15 - scrollDeform * 0.8) * 0.35;
+            
+            warpedUv.x += sin(uv.y * 1.2 - time * 0.1 - scrollDeform * 1.5) * 0.25;
+            warpedUv.y += cos(uv.x * 1.2 + time * 0.18 + scrollDeform * 1.2) * 0.25;
+            
+            vec2 scrollDrift = vec2(scroll * 0.04, -scroll * 0.02);
+            vec2 mouseShift = vec2(uMouse.x * aspect * 0.05, uMouse.y * 0.05);
+            warpedUv += scrollDrift + mouseShift;
+            
+            vec2 dir1 = vec2(cos(angle1), sin(angle1));
+            vec2 dir2 = vec2(cos(angle2), sin(angle2));
+            vec2 dir3 = vec2(cos(angle3), sin(angle3));
+            
+            float w1 = sin(dot(warpedUv, dir1) * freq1 + time * 1.0);
+            float w2 = cos(dot(warpedUv, dir2) * freq2 - time * 1.4 + w1 * 0.4);
+            float w3 = sin(dot(warpedUv, dir3) * freq3 + time * 1.8 + w2 * 0.5);
+            
+            float waveField = w1 * 0.50 + w2 * 0.35 + w3 * 0.15;
+            
+            float wideSheen = pow(max(0.0, 1.0 - abs(waveField - 0.1)), 2.5);
+            float crispSpecular = pow(max(0.0, 1.0 - abs(waveField - 0.15)), 8.0);
+            
+            float crest = wideSheen * 0.5 + crispSpecular * 0.9;
+            
+            vec3 c0_shadow = vec3(0.0, 0.005, 0.003);
+            vec3 c0_wave1  = vec3(0.0, 0.04, 0.025);
+            vec3 c0_wave2  = vec3(0.0, 0.025, 0.015);
+            vec3 c0_crest  = vec3(0.06, 0.45, 0.32);
+            
+            vec3 c1_shadow = vec3(0.0, 0.003, 0.005);
+            vec3 c1_wave1  = vec3(0.0, 0.025, 0.04);
+            vec3 c1_wave2  = vec3(0.0, 0.015, 0.03);
+            vec3 c1_crest  = vec3(0.1, 0.55, 0.45);
+            
+            float t = smoothstep(0.0, 1.0, scroll);
+            vec3 colShadow = mix(c0_shadow, c1_shadow, t);
+            vec3 colWave1  = mix(c0_wave1, c1_wave1, t);
+            vec3 colWave2  = mix(c0_wave2, c1_wave2, t);
+            vec3 colCrest  = mix(c0_crest, c1_crest, t);
+            
+            vec3 color = colShadow;
+            color = mix(color, colWave2, smoothstep(-0.6, 0.2, waveField));
+            color = mix(color, colWave1, smoothstep(0.0, 0.8, waveField));
+            
+            color += colCrest * crest * 1.4;
+            
+            float vignette = 1.0 - dot(uv, uv) * 0.15;
+            color *= vignette;
+            
+            gl_FragColor = vec4(color, 1.0);
+        }
+    `;
+
+    bgMaterial = new THREE.ShaderMaterial({
+        vertexShader: vertexShader,
+        fragmentShader: fragmentShader,
+        uniforms: shaderUniforms,
+        depthWrite: false,
+        depthTest: false
+    });
+
+    const bgGeometry = new THREE.PlaneGeometry(30, 30);
+    const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
+    bgMesh.position.set(0.0, 0.0, -8.0);
+    bgMesh.renderOrder = -10;
+    camera.add(bgMesh);
+}
+
+// Resize Handler
+function onWindowResize() {
+    sizes.width = window.innerWidth;
+    sizes.height = window.innerHeight;
+    camera.aspect = sizes.width / sizes.height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(sizes.width, sizes.height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    if (shaderUniforms) shaderUniforms.uResolution.value.set(sizes.width, sizes.height);
+}
+
+// Mouse Movement
+window.addEventListener('mousemove', (event) => {
+    cursorX = event.clientX;
+    cursorY = event.clientY;
+    const cursorInner = document.querySelector('.cursor-inner');
+    if (cursorInner) { cursorInner.style.left = `${cursorX}px`; cursorInner.style.top = `${cursorY}px`; }
+    targetMouseX = (event.clientX / window.innerWidth) * 2 - 1;
+    targetMouseY = (event.clientY / window.innerHeight) * 2 - 1;
+});
+
+window.addEventListener('resize', onWindowResize);
+
+// Create HTML Particles
+function createHTMLParticles() {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 50; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        spark.style.left = Math.random() * 100 + '%';
+        spark.style.animationDelay = Math.random() * 3 + 's';
+        spark.style.animationDuration = (2 + Math.random() * 2) + 's';
+        container.appendChild(spark);
+    }
+}
+
+// Update UI Elements
+function updateUI(scroll) {
+    // Progress bars
+    const targets = [0.0, 0.25, 0.5, 0.75];
+    for (let i = 1; i <= 4; i++) {
+        const fill = document.getElementById(`progress-${i}`);
+        if (fill) {
+            const start = (i - 1) * 0.25;
+            const end = i * 0.25;
+            let progress = (scroll - start) / (end - start);
+            progress = Math.max(0, Math.min(1, progress));
+            fill.style.height = `${progress * 100}%`;
+        }
+    }
+
+    // Stats
+    const statItems = document.querySelectorAll('.stat-item');
+    statItems.forEach((item, index) => {
+        const isActive = scroll > 0.1 + (index * 0.15);
+        item.classList.toggle('active', isActive);
+    });
+
+    // Services Preview
+    const servicesPreview = document.getElementById('services-preview');
+    const serviceItems = document.querySelectorAll('.service-preview-item');
+    if (scroll > 0.3 && scroll < 0.6) {
+        servicesPreview.classList.add('active');
+        serviceItems.forEach((item, index) => {
+            const isActive = scroll > 0.35 + (index * 0.08);
+            item.classList.toggle('active', isActive);
+        });
+    } else {
+        servicesPreview.classList.remove('active');
+    }
+
+    // CTA Section
+    const ctaSection = document.getElementById('cta-section');
+    if (scroll > 0.65) {
+        ctaSection.classList.add('active');
+    } else {
+        ctaSection.classList.remove('active');
+    }
+}
+
+// Animation Loop
+function animate() {
+    requestAnimationFrame(animate);
+    const deltaTime = clock.getDelta();
+    if (mixer) mixer.update(deltaTime);
+
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollTop = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
+    const targetScroll = maxScroll > 0 ? scrollTop / maxScroll : 0;
+
+    currentScroll += (targetScroll - currentScroll) * 0.03;
+
+    mouseX += (targetMouseX - mouseX) * 0.05;
+    mouseY += (targetMouseY - mouseY) * 0.05;
+
+    outerCursorX += (cursorX - outerCursorX) * 0.15;
+    outerCursorY += (cursorY - outerCursorY) * 0.15;
+    const cursorOuter = document.querySelector('.cursor-outer');
+    if (cursorOuter) { cursorOuter.style.left = `${outerCursorX}px`; cursorOuter.style.top = `${outerCursorY}px`; }
+
+    if (modelPivot) {
+        modelPivot.rotation.y += 0.003;
+        modelPivot.rotation.y += mouseX * 0.002;
+        modelPivot.rotation.x = mouseY * 0.1;
+    }
+
+    if (sparkParticles) {
+        const positions = sparkParticles.geometry.attributes.position.array;
+        const time = clock.getElapsedTime();
+        const scrollVelocity = Math.abs(targetScroll - currentScroll);
+        const speedMultiplier = 1.0 + scrollVelocity * 10.0;
+
+        for (let i = 0; i < sparkCount; i++) {
+            const idx = i * 3;
+            const data = sparkData[i];
+            positions[idx]     += data.speedX * deltaTime * speedMultiplier;
+            positions[idx + 1] += data.speedY * deltaTime * speedMultiplier;
+            positions[idx + 2] += data.speedZ * deltaTime * speedMultiplier;
+
+            const currentSway = data.swayRadius * (1.0 + scrollVelocity * 5.0);
+            positions[idx]     += Math.sin(time * data.swaySpeed + data.phase) * currentSway * deltaTime;
+            positions[idx + 2] += Math.cos(time * data.swaySpeed + data.phase) * currentSway * deltaTime;
+
+            if (positions[idx + 1] > 3.5 || Math.abs(positions[idx]) > 4.5 || Math.abs(positions[idx + 2]) > 4.5) {
+                positions[idx + 1] = -3.0;
+                positions[idx]     = (Math.random() - 0.5) * 4.0;
+                positions[idx + 2] = (Math.random() - 0.5) * 4.0;
+            }
+        }
+        sparkParticles.geometry.attributes.position.needsUpdate = true;
+    }
+
+    const phi = currentScroll * Math.PI * 2.0;
+    const y = 0.5 + Math.sin(currentScroll * Math.PI) * 0.6;
+    const radius = 4.5 - Math.sin(currentScroll * Math.PI) * 0.8;
+    const x = radius * Math.sin(phi);
+    const z = radius * Math.cos(phi);
+
+    camera.position.lerp(new THREE.Vector3(x, y, z), 0.02);
+    camera.lookAt(0, 0, 0);
+
+    if (shaderUniforms) {
+        shaderUniforms.uTime.value = clock.getElapsedTime();
+        shaderUniforms.uMouse.value.set(mouseX, -mouseY);
+        shaderUniforms.uScroll.value = currentScroll;
+    }
+
+    updateUI(currentScroll);
+    renderer.render(scene, camera);
+}
+
+// Initialize
+window.addEventListener('DOMContentLoaded', () => {
+    createHTMLParticles();
+    createSparks();
+    loadLogoModel();
+    onWindowResize();
+    animate();
+});
+</script>
+
+
+<script type="module">
+(async function(){
+  try {
+    const THREE = await import('three');
+    const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+    
+    const canvas = document.getElementById('logo-canvas');
+    if(!canvas) return;
+    
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x000000);
+    scene.fog = new THREE.FogExp2(0x000000, 0.02);
+    
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 8);
+    
+    const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.5;
+    
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+    scene.add(ambientLight);
+    
+    const keyLight = new THREE.SpotLight(0xffffff, 15.0);
+    keyLight.position.set(5, 8, 5);
+    keyLight.angle = Math.PI / 4;
+    keyLight.penumbra = 0.9;
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.width = 2048;
+    keyLight.shadow.mapSize.height = 2048;
+    scene.add(keyLight);
+    
+    const rimLight = new THREE.DirectionalLight(0xe8f4f8, 8.0);
+    rimLight.position.set(-6, 4, -5);
+    scene.add(rimLight);
+    
+    const fillLight = new THREE.DirectionalLight(0xf5f5f5, 1.2);
+    fillLight.position.set(-3, -5, 3);
+    scene.add(fillLight);
+    
+    let model = null, mixer = null;
+    const clock = new THREE.Clock();
+    
+    const loader = new GLTFLoader();
+    loader.load('ener-soft-logo-3d.glb', (gltf) => {
+      model = gltf.scene;
+      scene.add(model);
+      
+      model.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+          child.material = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            roughness: 0.35,
+            metalness: 0.85,
+            flatShading: false
+          });
+        }
+      });
+      
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3());
+      const maxDim = Math.max(size.x, size.y, size.z);
+      const scale = 6 / (maxDim > 0.0001 ? maxDim : 1);
+      model.scale.setScalar(scale);
+      
+      box.setFromObject(model);
+      const center = box.getCenter(new THREE.Vector3());
+      model.position.sub(center);
+      
+      canvas.classList.add('loaded');
+      
+      if (gltf.animations && gltf.animations.length > 0) {
+        mixer = new THREE.AnimationMixer(model);
+        gltf.animations.forEach((clip) => { mixer.clipAction(clip).play(); });
+      }
+    }, undefined, (error) => { console.error('Error:', error); });
+    
+    let mouseX = 0, mouseY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+    
+    function onResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+    window.addEventListener('resize', onResize);
+    
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = clock.getDelta();
+      if (mixer) mixer.update(delta);
+      if (model) {
+        model.rotation.y += 0.003;
+        model.rotation.x = mouseY * 0.15;
+        model.rotation.z = mouseX * 0.05;
+      }
+      renderer.render(scene, camera);
+    }
+    animate();
+  } catch (err) {
+    console.error('3D Error:', err);
+  }
+})();
+</script>
+
+</body>
+</html>
