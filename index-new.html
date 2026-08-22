@@ -692,7 +692,7 @@ keyLight.shadow.camera.far = 15;
 keyLight.shadow.bias = -0.001;
 scene.add(keyLight);
 
-const rimLight = new THREE.DirectionalLight('#10b981', 12.0);
+const rimLight = new THREE.DirectionalLight(0xe8f4f8, 8.0);
 rimLight.position.set(-5, 3, -4);
 scene.add(rimLight);
 
@@ -1195,9 +1195,9 @@ window.addEventListener('DOMContentLoaded', () => {
       const delta = clock.getDelta();
       if (mixer) mixer.update(delta);
       if (model) {
-        model.rotation.y += 0.003;
-        model.rotation.x = mouseY * 0.15;
-        model.rotation.z = mouseX * 0.05;
+        model.rotation.y += 0.0005; // Very subtle drift
+        model.rotation.x = mouseY * 0.1;
+        model.rotation.z = mouseX * 0.03;
       }
       renderer.render(scene, camera);
     }
