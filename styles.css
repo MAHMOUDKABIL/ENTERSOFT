@@ -187,3 +187,36 @@ select.input-field option{background:#1e1e1e;color:#fff;padding:8px}
 .cookie-text{flex:1;font-size:.9375rem;color:var(--tx2)}
 .cookie-buttons{display:flex;gap:.75rem}
 @media print{.nav-fixed,.whatsapp-btn,.scroll-top-btn,.cookie-banner{display:none!important}}
+/* 3D Logo Canvas Styles */
+#logo-canvas {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+#logo-canvas.loaded {
+  opacity: 1;
+}
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 9rem 1.5rem 4rem;
+  overflow: hidden;
+  z-index: 10;
+}
+.hero-content-wrapper {
+  position: relative;
+  z-index: 20;
+  pointer-events: none;
+}
+.hero-content-wrapper > * {
+  pointer-events: auto;
+}
