@@ -119,3 +119,121 @@ if(mv){
   });
 }
 })();
+
+/* =========================================================
+   طبقة التجربة: الترويسة، المؤشر، خلفية القضبان، الأزرار المغناطيسية
+========================================================= */
+(function(){
+'use strict';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const root = document.documentElement;
+
+/* لحظة الدخول: سطر العنوان يظهر تتابعًا */
+requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('is-loaded')));
+
+/* المؤشر المخصص */
+if(fine && !reduce){
+  const dot = document.createElement('div'), ring = document.createElement('div');
+  dot.className = 'cur-dot'; ring.className = 'cur-ring';
+  dot.setAttribute('aria-hidden','true'); ring.setAttribute('aria-hidden','true');
+  document.body.append(dot, ring);
+  root.classList.add('has-cursor');
+  let x = innerWidth/2, y = innerHeight/2, rx = x, ry = y, shown = false;
+  addEventListener('pointermove', e => {
+    x = e.clientX; y = e.clientY;
+    if(!shown){ rx = x; ry = y; shown = true; root.classList.remove('cur-out'); }
+    const t = e.target;
+    root.classList.toggle('cur-hover', !!t.closest('a,button,.hq,.svc,.check,select,summary,[role=button]'));
+    root.classList.toggle('cur-text', !!t.closest('input:not([type=checkbox]):not([type=radio]),textarea'));
+  }, {passive:true});
+  addEventListener('pointerdown', () => root.classList.add('cur-down'));
+  addEventListener('pointerup', () => root.classList.remove('cur-down'));
+  document.addEventListener('mouseleave', () => { root.classList.add('cur-out'); shown = false; });
+  (function loop(){
+    rx += (x - rx) * .18; ry += (y - ry) * .18;
+    dot.style.transform = `translate3d(${x}px,${y}px,0)`;
+    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* الأزرار المغناطيسية */
+if(fine && !reduce){
+  document.querySelectorAll('.magnetic').forEach(b => {
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width/2) * .22, dy = (e.clientY - r.top - r.height/2) * .3;
+      b.style.transform = `translate(${dx}px,${dy}px)`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+}
+
+/* خلفية الترويسة: قضبان مزدوجة ودوائر تتحرك عليها، مستوحاة من شعار انترسوفت */
+document.querySelectorAll('canvas.rails').forEach(cv => {
+  const ctx = cv.getContext('2d');
+  const host = cv.parentElement;
+  const isHero = host.classList.contains('hero');
+  let W = 0, H = 0, dpr = 1, rails = [], nodes = [], mx = -9999, my = -9999, visible = true, raf = 0;
+  const GAP = isHero ? 92 : 78;
+
+  function size(){
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = host.clientWidth; H = host.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    rails = []; nodes = [];
+    for(let yy = GAP * .7; yy < H; yy += GAP) rails.push(yy);
+    rails.forEach((ry, i) => {
+      const n = isHero ? 2 : 1;
+      for(let k = 0; k < n; k++){
+        nodes.push({rail:i, x: Math.random() * W, v: (0.25 + Math.random() * .55) * (i % 2 ? 1 : -1), ring: (i + k) % 2 === 0, r: 4 + Math.random() * 2});
+      }
+    });
+  }
+  function bend(x, y){
+    const dx = x - mx, dy = y - my, d2 = dx*dx + dy*dy, R = 170;
+    if(d2 > R*R) return 0;
+    const f = 1 - Math.sqrt(d2) / R;
+    return (dy > 0 ? 1 : -1) * f * f * 22;
+  }
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    const step = 24;
+    rails.forEach(ry => {
+      for(const off of [-5, 5]){
+        ctx.beginPath();
+        for(let x = 0; x <= W + step; x += step){
+          const y = ry + off + bend(x, ry);
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = isHero ? 'rgba(215,210,209,.075)' : 'rgba(215,210,209,.06)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+    });
+    nodes.forEach(n => {
+      if(!reduce){ n.x += n.v; if(n.x < -20) n.x = W + 20; if(n.x > W + 20) n.x = -20; }
+      const ry = rails[n.rail], y = ry + bend(n.x, ry);
+      const near = Math.hypot(n.x - mx, y - my) < 200;
+      ctx.beginPath(); ctx.arc(n.x, y, n.r + (near ? 2 : 0), 0, Math.PI * 2);
+      const c = near ? 'rgba(201,145,104,.95)' : 'rgba(215,210,209,.32)';
+      if(n.ring){ ctx.lineWidth = 1.6; ctx.strokeStyle = c; ctx.stroke(); }
+      else { ctx.fillStyle = c; ctx.fill(); }
+    });
+    if(!reduce && visible) raf = requestAnimationFrame(draw);
+  }
+  size(); draw();
+  addEventListener('resize', () => { size(); if(reduce) draw(); }, {passive:true});
+  host.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; if(reduce) draw(); }, {passive:true});
+  host.addEventListener('pointerleave', () => { mx = my = -9999; if(reduce) draw(); });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es => es.forEach(e => {
+      visible = e.isIntersecting && !document.hidden;
+      cancelAnimationFrame(raf);
+      if(visible && !reduce) raf = requestAnimationFrame(draw);
+    })).observe(cv);
+  }
+});
+})();

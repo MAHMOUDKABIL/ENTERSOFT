@@ -2,7 +2,7 @@
 """يولّد صفحات موقع ENTERSOFT بهيدر وفوتر موحدين. التشغيل: python3 _build/build.py من جذر المستودع."""
 import os, sys, urllib.parse
 os.chdir(sys.argv[1] if len(sys.argv) > 1 else '.')
-V = '20261204'
+V = '20261205'
 
 PH1, PH2 = '01159844677', '01159866998'
 WA = 'https://wa.me/201159844677'
@@ -94,7 +94,7 @@ def foot():
 
 def page_hero(crumbs, h1, p, actions=''):
     c = '<a href="index.html">الرئيسية</a>' + ''.join(f'<a href="{h}">{t}</a>' for h, t in crumbs[:-1]) + f'<span class="cur">{crumbs[-1][1]}</span>'
-    return f'''<section class="page-hero"><div class="container">
+    return f'''<section class="page-hero"><canvas class="rails" aria-hidden="true"></canvas><div class="container">
   <nav class="crumbs" aria-label="مسار الصفحة">{c}</nav>
   <h1>{h1}</h1><p>{p}</p>{f'<div class="hero-actions">{actions}</div>' if actions else ''}
 </div><span class="lines" aria-hidden="true"></span></section>
@@ -103,12 +103,12 @@ def page_hero(crumbs, h1, p, actions=''):
 def cta(title='جاهز للبدء؟', text='احجز استشارة أولى نفهم فيها نشاطك ونقترح الخدمة أو الباقة المناسبة، ثم نرسل لك عرضًا واضحًا قبل أي التزام.'):
     return f'''<section class="cta-band"><div class="container">
   <div><h2>{title}</h2><p>{text}</p></div>
-  <div class="acts on-dark"><a href="contact.html#consult" class="btn btn-brown">احجز استشارة</a><a href="{WA}" target="_blank" rel="noopener" class="btn btn-line">{WAI} واتساب</a></div>
+  <div class="acts on-dark"><a href="contact.html#consult" class="btn btn-brown magnetic">احجز استشارة</a><a href="{WA}" target="_blank" rel="noopener" class="btn btn-line magnetic">{WAI} واتساب</a></div>
 </div></section>
 '''
 
 def head_block(kicker, title, lead='', one=False):
-    return f'<div class="head{" one" if one else ""}"><div><span class="kicker">{kicker}</span><h2 class="h2">{title}</h2></div>{f"<p class=\"lead\">{lead}</p>" if lead else ""}</div>'
+    return f'<div class="head{" one" if one else ""}"><div><h2 class="h2">{title}</h2></div>{f"<p class=\"lead\">{lead}</p>" if lead else ""}</div>'
 
 def ticks(items, one=False):
     return f'<ul class="ticks{" one" if one else ""}">' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
@@ -161,26 +161,27 @@ TEAM = [
 ]
 team_html = '<div class="team">' + ''.join(f'<div class="member rv"><div class="av">{a}</div><h3>{n}</h3><p class="role">{r}</p><p>{d}</p></div>' for a, n, r, d in TEAM) + '</div>'
 
+HQ = ''.join(f'<a href="{h}" class="hq"><b>{t}</b><span>{f}</span></a>' for h, t, d, f in SERVICES)
 MV_SCRIPT = '<script type="module" src="https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>\n'
 index = head('انترسوفت | تأسيس الشركات والمكاتب الافتراضية والضرائب في الإسماعيلية', 'انترسوفت للحلول المتكاملة ودعم ريادة الأعمال: تأسيس الشركات، المكاتب الافتراضية، الضرائب والمحاسبة، التسويق الرقمي والبرمجة، من مقر واحد في الإسماعيلية.', 'index.html', MV_SCRIPT) + f'''
 <section class="hero">
-  <div class="container">
-    <div>
-      <span class="kicker">انترسوفت للحلول المتكاملة ودعم ريادة الأعمال</span>
-      <h1 class="h1">أسّس شركتك وأدِر ملفاتها <em>من مكان واحد</em></h1>
+  <canvas class="rails" aria-hidden="true"></canvas>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-brand">انترسوفت للحلول المتكاملة ودعم ريادة الأعمال</p>
+      <h1 class="h1"><span class="ln"><span>أسّس شركتك</span></span><span class="ln"><span>وأدِر ملفاتها</span></span><span class="ln"><span>من مكان واحد</span></span></h1>
       <p class="lead">تأسيس قانوني، وعنوان موثق، ومحاسبة وضرائب، وتسويق وبرمجة. فريق واحد من محامين ومحاسبين ومسوقين ومطورين يعرف ملفك كاملًا، في الإسماعيلية.</p>
       <div class="hero-actions">
-        <a href="contact.html#consult" class="btn btn-brown">احجز استشارة</a>
-        <a href="services.html" class="btn btn-line">تصفح الخدمات</a>
+        <a href="contact.html#consult" class="btn btn-brown magnetic">احجز استشارة</a>
+        <a href="services.html" class="btn btn-line magnetic">تصفح الخدمات</a>
       </div>
-      <div class="hero-meta"><span>شركة ذات مسئولية محدودة</span><span>مقرنا 107 شارع التحرير، الإسماعيلية</span><span>خدمة للمنطقة الاقتصادية لقناة السويس</span></div>
     </div>
     <div class="hero-3d">
-      <model-viewer src="ener-soft-logo-3d.glb" alt="شعار ENTERSOFT ثلاثي الأبعاد" camera-controls disable-zoom auto-rotate auto-rotate-delay="0" rotation-per-second="14deg" interaction-prompt="none" shadow-intensity="0" exposure="1.05" environment-image="neutral" camera-orbit="0deg 90deg auto" loading="lazy"></model-viewer>
+      <model-viewer src="ener-soft-logo-3d.glb" alt="شعار ENTERSOFT ثلاثي الأبعاد" camera-controls disable-zoom auto-rotate auto-rotate-delay="0" rotation-per-second="14deg" interaction-prompt="none" shadow-intensity="0" exposure="1.1" environment-image="neutral" camera-orbit="0deg 90deg auto" loading="eager"></model-viewer>
       <img class="poster" src="assets/logo-light.svg" alt="" width="280" height="276">
     </div>
   </div>
-  <span class="lines" aria-hidden="true"></span>
+  <nav class="hero-quick container" aria-label="الخدمات">{HQ}</nav>
 </section>
 
 <section class="section">
