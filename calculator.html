@@ -3,667 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أداة التوفير | ENTERSOFT — احسب كم ستوفر معنا</title>
-<meta name="description" content="أداة ذكية تحسب لك الفرق بين التكلفة التقليدية والتكلفة مع انترسوفت في ثوانٍ. اكتشف كم يمكنك توفيره سنوياً">
-<link rel="stylesheet" href="styles.css">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/examples/jsm/loaders/GLTFLoader.js": "https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"
-  }
-}
-</script>
-<style>
-#logo-canvas{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity 2s ease}
-#logo-canvas.loaded{opacity:1}
-.hero-section,.main-hero{position:relative;z-index:10}
-</style>
-<script>document.documentElement.classList.add('js');</script>
-<noscript><style>.reveal-blur{opacity:1!important;filter:none!important;transform:none!important}</style></noscript>
+<title>حاسبة التوفير | انترسوفت</title>
+<meta name="description" content="احسب الفرق التقديري بين تكلفة إدارة نشاطك بالطريقة التقليدية وتكلفتها مع انترسوفت.">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:title" content="حاسبة التوفير | انترسوفت">
+<meta property="og:description" content="احسب الفرق التقديري بين تكلفة إدارة نشاطك بالطريقة التقليدية وتكلفتها مع انترسوفت.">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" type="image/svg+xml" href="assets/mark-dark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261203">
 </head>
 <body>
-<canvas id="logo-canvas"></canvas>
-
-
-<nav class="nav-fixed"><div class="nav-inner">
-  <a href="index.html" class="flex items-center gap-3">
-    <img src="https://fastupload.live/do.php?img=2993" alt="ENTERSOFT" class="logo-img" onerror="this.style.display='none'">
-    <span><span class="block font-bold text-lg">انترسوفت للحلول المتكاملة ودعم ريادة الاعمال </span><span class="text-xs text-neutral-500"> ش ذ م م</span></span>
-  </a>
-  <div class="nav-links">
-    <a href="index.html" class="nav-link">الرئيسية</a><a href="services.html" class="nav-link">الخدمات</a><a href="about.html" class="nav-link">من نحن</a><a href="calculator.html" class="nav-link active">أداة التوفير</a><a href="pricing.html" class="nav-link">الأسعار</a><a href="faq.html" class="nav-link">الأسئلة الشائعة</a><a href="contact.html" class="nav-link">اتصل بنا</a>
-  </div>
-  <div class="flex items-center gap-3">
-    <a href="contact.html" class="btn btn-gradient-emerald btn-md hidden sm:inline-flex">استشارة مجانية</a>
-    <button class="mobile-menu-btn" aria-label="القائمة">☰</button>
-  </div>
-</div></nav>
-<div class="mobile-menu-overlay"></div>
-<div class="mobile-menu">
-  <div class="flex items-center justify-between mb-8"><span class="font-bold text-lg">القائمة</span><button class="mobile-menu-close font-bold">✕</button></div>
-  <div class="flex flex-col gap-4">
-    <a href="index.html" class="nav-link">الرئيسية</a><a href="services.html" class="nav-link">الخدمات</a><a href="about.html" class="nav-link">من نحن</a><a href="calculator.html" class="nav-link active">أداة التوفير</a><a href="pricing.html" class="nav-link">الأسعار</a><a href="faq.html" class="nav-link">الأسئلة الشائعة</a><a href="contact.html" class="nav-link">اتصل بنا</a>
-    <a href="contact.html" class="btn btn-gradient-emerald btn-lg mt-4">استشارة مجانية</a>
+<div class="topbar">
+  <div class="container">
+    <div class="grp"><span>107 شارع التحرير، الإسماعيلية</span><span class="sep hide-s"></span><span class="hide-s">السبت إلى الخميس، 9 ص إلى 5 م</span></div>
+    <div class="grp"><a href="tel:+201159844677" class="ltr">01159844677</a><span class="sep hide-s"></span><a href="mailto:info@entersoft.tech" class="hide-s">info@entersoft.tech</a></div>
   </div>
 </div>
-<div class="mobile-menu-overlay"></div>
-<div class="mobile-menu">
-  <div class="flex items-center justify-between mb-8">
-    <span class="font-bold text-lg">القائمة</span>
-    <button class="mobile-menu-close font-bold">✕</button>
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand" aria-label="انترسوفت، الصفحة الرئيسية">
+      <img src="assets/mark-light.svg" alt="ENTERSOFT" width="52" height="46">
+      <span class="brand-txt"><b>انترسوفت</b><span>للحلول المتكاملة ودعم ريادة الأعمال</span></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="القائمة الرئيسية"><a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="pricing.html">الأسعار</a><a href="calculator.html" class="active">حاسبة التوفير</a><a href="about.html">من نحن</a><a href="faq.html">الأسئلة الشائعة</a><a href="contact.html">تواصل معنا</a><a href="contact.html#consult" class="cta">احجز استشارة</a></nav>
+    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
-  <div class="flex flex-col gap-4">
-    <a href="index.html" class="nav-link">الرئيسية</a>
-    <a href="services.html" class="nav-link">الخدمات</a>
-    <a href="about.html" class="nav-link">من نحن</a>
-    <a href="calculator.html" class="nav-link">أداة التوفير</a>
-    <a href="pricing.html" class="nav-link">الأسعار</a>
-    <a href="faq.html" class="nav-link">الأسئلة الشائعة</a>
-    <a href="contact.html" class="nav-link">اتصل بنا</a>
-    <a href="contact.html" class="btn btn-gradient-emerald btn-lg mt-4">استشارة مجانية</a>
-  </div>
-</div>
+</header>
+<main>
+<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span class="cur">حاسبة التوفير</span></nav>
+  <h1>حاسبة التوفير</h1><p>تقدير سريع للفرق بين التكلفة التقليدية لتشغيل نشاطك وتكلفته مع خدمات انترسوفت في السنة الأولى.</p>
+</div><span class="lines" aria-hidden="true"></span></section>
 
-<!-- Page Header -->
-<section class="page-header">
-  <div class="absolute inset-0 pointer-events-none">
-    <div class="grid-background absolute inset-0 animate-grid-move"></div>
-    <div class="bg-gradient-radial absolute inset-0"></div>
-  </div>
-  <div class="container relative z-10">
-    <div class="breadcrumb reveal-blur">
-      <a href="index.html">الرئيسية</a>
-      <span>/</span>
-      <span>أداة التوفير</span>
+<section class="section"><div class="container calc">
+  <form id="calcForm" class="form-card">
+    <h2>بيانات نشاطك</h2><p>تتغير النتيجة مباشرة مع كل اختيار.</p>
+    <div class="fr">
+      <div class="fg"><label for="activity">نوع النشاط</label><select id="activity"><option>تجاري</option><option>صناعي</option><option>خدمي</option><option>سياحي</option><option>طبي</option><option>تعليمي</option></select></div>
+      <div class="fg"><label for="legal">الشكل القانوني</label><select id="legal"><option>منشأة فردية</option><option selected>شركة ذات مسئولية محدودة</option><option>شركة توصية</option><option>شركة مساهمة</option></select></div>
     </div>
-    <img src="https://fastupload.live/do.php?img=2993" alt="ENTERSOFT" class="logo-img-lg mx-auto mb-6 reveal-blur" onerror="this.style.display='none'">
-    <h1 class="page-header-title reveal-blur transition-delay-100">احسب كم <span class="text-gradient-brown">ستوفر</span> معنا</h1>
-    <p class="page-header-subtitle reveal-blur transition-delay-200">أداة ذكية تحسب لك الفرق بين التكلفة التقليدية والتكلفة مع انترسوفت في ثوانٍ. اكتشف كم يمكنك توفيره سنوياً.</p>
-  </div>
-</section>
-
-<!-- Calculator Section -->
-<section class="py-16 px-6 lg:px-12">
+    <div class="fg"><label for="employees">عدد الموظفين الإداريين</label><input id="employees" type="number" min="0" max="500" value="2" inputmode="numeric"></div>
+    <div class="fg"><label>الخدمات المطلوبة</label>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="needOffice" checked><span>مقر وعنوان قانوني<small>عقد إيجار موثق</small></span></label>
+        <label class="check"><input type="checkbox" id="needAccounting" checked><span>خدمات محاسبية<small>دفاتر وإقرارات</small></span></label>
+        <label class="check"><input type="checkbox" id="needTax"><span>حضور الفحص الضريبي<small>تمثيل أمام المصلحة</small></span></label>
+        <label class="check"><input type="checkbox" id="needMarketing"><span>تسويق رقمي<small>صفحات وحملات</small></span></label>
+        <label class="check"><input type="checkbox" id="needWebsite"><span>موقع إلكتروني<small>مرة واحدة</small></span></label>
+        <label class="check"><input type="checkbox" id="needERP"><span>نظام ERP<small>مرة واحدة</small></span></label>
+      </div>
+    </div>
+  </form>
+  <aside class="calc-result" aria-live="polite">
+    <h3>التوفير التقديري في السنة الأولى</h3>
+    <div class="big"><span id="rSave">0</span> <small>جنيه</small></div>
+    <span class="pct" id="rPct">نسبة التوفير التقديرية 0%</span>
+    <div class="rows"><div><span>الطريقة التقليدية</span><b id="rTrad">0 جنيه</b></div><div><span>مع انترسوفت</span><b id="rEnt">0 جنيه</b></div></div>
+    <a href="contact.html#consult" class="btn btn-brown btn-block">احجز استشارة لدراسة حالتك</a>
+    <p class="disc">الأرقام تقديرية مبنية على متوسطات أسعار السوق وأسعار باقاتنا المعلنة، وتختلف التكلفة الفعلية حسب تفاصيل نشاطك.</p>
+  </aside>
+</div></section>
+<section class="section s-light"><div class="container">
+  <div class="head"><div><span class="kicker">طريقة الحساب</span><h2 class="h2">كيف نحسب الرقم؟</h2></div></div>
+  <ol class="steps"><li class="rv"><h3>التكلفة التقليدية</h3><p>إيجار مكتب، وتكلفة إدارية لكل موظف، ومحاسب خارجي، ومصروفات التأسيس والتشغيل.</p></li><li class="rv"><h3>تكلفة انترسوفت</h3><p>أسعار باقاتنا المعلنة للخدمات التي اخترتها.</p></li><li class="rv"><h3>الفرق</h3><p>نطرح الثانية من الأولى للحصول على التوفير التقديري.</p></li><li class="rv"><h3>دراسة حالتك</h3><p>في الاستشارة نحسب التكلفة الفعلية لنشاطك بالتفصيل.</p></li></ol>
+</div></section>
+</main>
+<footer class="site-footer">
   <div class="container">
-    <div class="calculator-container reveal-blur">
-      <div class="text-center mb-8">
-        <span class="badge badge-emerald mb-4" style="display:inline-flex">أداة تفاعلية</span>
-        <h2 class="text-2xl font-bold mb-2">أدخل بيانات نشاطك</h2>
-        <p class="text-neutral-400 text-sm">سنحسب لك التوفير المتوقع بناءً على احتياجاتك</p>
+    <div class="f-grid">
+      <div class="f-brand">
+        <img src="assets/logo-light.svg" alt="ENTERSOFT" width="94" height="92">
+        <p>انترسوفت للحلول المتكاملة ودعم ريادة الأعمال، شركة ذات مسئولية محدودة. تأسيس الشركات والمكاتب الافتراضية والضرائب والتسويق والبرمجة، من مقر واحد في الإسماعيلية.</p>
       </div>
-
-      <form id="calcForm" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label class="block text-sm font-medium mb-2">نوع النشاط</label>
-          <select id="activityType" class="input-field">
-            <option value="commercial">تجاري</option>
-            <option value="industrial">صناعي</option>
-            <option value="service">خدمي</option>
-            <option value="touristic">سياحي</option>
-            <option value="medical">طبي</option>
-            <option value="educational">تعليمي</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium mb-2">الشكل القانوني</label>
-          <select id="legalForm" class="input-field">
-            <option value="individual">منشأة فردية</option>
-            <option value="llc">شركة ذات مسئولية محدودة</option>
-            <option value="jsc">شركة مساهمة</option>
-            <option value="partnership">شركة توصية</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium mb-2">عدد الموظفين</label>
-          <input type="number" id="employees" class="input-field" value="5" min="0" max="1000">
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium mb-2">الإيرادات الشهرية المتوقعة (جنيه)</label>
-          <input type="number" id="monthlyRevenue" class="input-field" value="100000" min="0">
-        </div>
-
-        <div style="grid-column:1/-1">
-          <label class="block text-sm font-medium mb-3">الخدمات المطلوبة</label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="check-item" style="cursor:pointer">
-              <input type="checkbox" id="needOffice" checked class="accent-emerald" style="width:1.25rem;height:1.25rem">
-              <span>مقر / عنوان قانوني — عقد إيجار موثق</span>
-            </label>
-            <label class="check-item" style="cursor:pointer">
-              <input type="checkbox" id="needAccounting" checked class="accent-emerald" style="width:1.25rem;height:1.25rem">
-              <span>خدمات محاسبية — إمساك دفاتر وإقرارات</span>
-            </label>
-            <label class="check-item" style="cursor:pointer">
-              <input type="checkbox" id="needTax" checked class="accent-emerald" style="width:1.25rem;height:1.25rem">
-              <span>تمثيل ضريبي — حضور لجان الفحص</span>
-            </label>
-            <label class="check-item" style="cursor:pointer">
-              <input type="checkbox" id="needMarketing" class="accent-emerald" style="width:1.25rem;height:1.25rem">
-              <span>تسويق رقمي — حملات إعلانية</span>
-            </label>
-            <label class="check-item" style="cursor:pointer">
-              <input type="checkbox" id="needWebsite" class="accent-emerald" style="width:1.25rem;height:1.25rem">
-              <span>موقع إلكتروني — تطوير وصيانة</span>
-            </label>
-            <label class="check-item" style="cursor:pointer">
-              <input type="checkbox" id="needERP" class="accent-emerald" style="width:1.25rem;height:1.25rem">
-              <span>نظام ERP — إدارة موارد متكاملة</span>
-            </label>
-          </div>
-        </div>
-      </form>
-
-      <div class="calculator-result">
-        <div class="text-sm text-neutral-400 mb-2">التوفير السنوي المتوقع</div>
-        <div id="calcResultNumber" class="calculator-result-number">0 جنيه</div>
-        <div id="calcResultDetails" style="margin-top:1.5rem"></div>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center mt-6">
-          <a href="contact.html" class="btn btn-gradient-emerald btn-lg">ابدأ التوفير الآن</a>
-          <a href="pricing.html" class="btn btn-secondary btn-lg">استعرض الباقات</a>
-        </div>
-      </div>
+      <div><h4>الخدمات</h4><ul><li><a href="service-company-formation.html">تأسيس الشركات</a></li><li><a href="service-virtual-office.html">المكاتب الافتراضية</a></li><li><a href="service-tax-accounting.html">الضرائب والمحاسبة</a></li><li><a href="service-marketing.html">التسويق الرقمي</a></li><li><a href="service-digital.html">البرمجة والتحول الرقمي</a></li></ul></div>
+      <div><h4>الشركة</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="pricing.html">الأسعار</a></li><li><a href="calculator.html">حاسبة التوفير</a></li><li><a href="faq.html">الأسئلة الشائعة</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+      <div><h4>التواصل</h4><ul>
+        <li>107 شارع التحرير، الإسماعيلية أول، محافظة الإسماعيلية</li>
+        <li><a href="tel:+201159844677" class="ltr">01159844677</a> · <a href="tel:+201159866998" class="ltr">01159866998</a></li>
+        <li><a href="mailto:info@entersoft.tech">info@entersoft.tech</a></li>
+        <li><a href="https://wa.me/201159844677" target="_blank" rel="noopener">واتساب</a></li>
+      </ul></div>
     </div>
-  </div>
-</section>
-
-<!-- How It Works -->
-<section class="py-24 px-6 lg:px-12 relative">
-  <div class="absolute inset-0 bg-gradient-radial pointer-events-none"></div>
-  <div class="container relative z-10">
-    <div class="section-header reveal-blur">
-      <div class="section-number">كيف نحسب؟</div>
-      <h2 class="section-title">منهجية <span class="text-gradient-brown">الحساب</span></h2>
-      <p class="section-subtitle">نستخدم بيانات حقيقية من السوق المصري لحساب الفرق بين التكلفة التقليدية والتكلفة مع انترسوفت</p>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="feature-card reveal-blur">
-        <div class="step-number">01</div>
-        <h3 class="feature-title">تحليل التكلفة التقليدية</h3>
-        <p class="feature-desc">نحسب تكلفة إيجار مكتب فعلي، رواتب موظفين إداريين، خدمات محاسبية خارجية، وتكاليف تشغيلية أخرى.</p>
-      </div>
-      <div class="feature-card reveal-blur transition-delay-100">
-        <div class="step-number">02</div>
-        <h3 class="feature-title">حساب تكلفة انترسوفت</h3>
-        <p class="feature-desc">نجمع تكلفة الباقة المختارة مع الخدمات الإضافية المطلوبة، مع تطبيق خصومات الحجم.</p>
-      </div>
-      <div class="feature-card reveal-blur transition-delay-200">
-        <div class="step-number">03</div>
-        <h3 class="feature-title">مقارنة وتوفير</h3>
-        <p class="feature-desc">نطرح التكلفة التقليدية من تكلفة انترسوفت لنحصل على صافي التوفير السنوي المتوقع.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Comparison Preview -->
-<section class="py-24 px-6 lg:px-12">
-  <div class="container">
-    <div class="section-header reveal-blur">
-      <div class="section-number">لماذا التوفير كبير؟</div>
-      <h2 class="section-title">الفرق <span class="text-gradient-brown">حقيقي</span></h2>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-      <div class="glass-card p-8 reveal-blur">
-        <div class="text-sm text-neutral-400 mb-2">الطريقة التقليدية</div>
-        <ul class="space-y-3">
-          <li class="flex justify-between p-3 rounded-lg bg-white/5">
-            <span class="text-neutral-400">إيجار مكتب فعلي</span>
-            <span class="font-bold" style="color:#f87171">15,000 ج/شهر</span>
-          </li>
-          <li class="flex justify-between p-3 rounded-lg bg-white/5">
-            <span class="text-neutral-400">محاسب خارجي</span>
-            <span class="font-bold" style="color:#f87171">3,000 ج/شهر</span>
-          </li>
-          <li class="flex justify-between p-3 rounded-lg bg-white/5">
-            <span class="text-neutral-400">موظف استقبال</span>
-            <span class="font-bold" style="color:#f87171">4,000 ج/شهر</span>
-          </li>
-          <li class="flex justify-between p-3 rounded-lg bg-white/5">
-            <span class="text-neutral-400">مصاريف تشغيلية</span>
-            <span class="font-bold" style="color:#f87171">5,000 ج/شهر</span>
-          </li>
-        </ul>
-        <div class="mt-6 pt-4 border text-center" style="border-color:var(--b1)">
-          <div class="text-sm text-neutral-400">الإجمالي السنوي</div>
-          <div class="text-2xl font-bold" style="color:#f87171">+324,000 جنيه</div>
-        </div>
-      </div>
-      <div class="glass-card p-8 reveal-blur transition-delay-100" style="border-color:rgba(176,137,104,.4)">
-        <div class="text-sm text-neutral-400 mb-2">مع انترسوفت</div>
-        <ul class="space-y-3">
-          <li class="flex justify-between p-3 rounded-lg bg-white/5">
-            <span class="text-neutral-400">عنوان قانوني افتراضي</span>
-            <span class="font-bold text-emerald">3,000 ج/شهر</span>
-          </li>
-          <li class="flex justify-between p-3 rounded-lg bg-white/5">
-            <span class="text-neutral-400">محاسب معتمد</span>
-            <span class="font-bold text-emerald">1,500 ج/شهر</span>
-          </li>
-          <li class="flex justify-between p-3 rounded-lg bg-white/5">
-            <span class="text-neutral-400">استقبال المعاينات</span>
-            <span class="font-bold text-emerald">مشمول</span>
-          </li>
-          <li class="flex justify-between p-3 rounded-lg bg-white/5">
-            <span class="text-neutral-400">مصاريف تشغيلية</span>
-            <span class="font-bold text-emerald">مشمول</span>
-          </li>
-        </ul>
-        <div class="mt-6 pt-4 border text-center" style="border-color:var(--b1)">
-          <div class="text-sm text-neutral-400">الإجمالي السنوي</div>
-          <div class="text-2xl font-bold text-emerald">~54,000 جنيه</div>
-        </div>
-      </div>
-    </div>
-    <div class="text-center mt-8 reveal-blur">
-      <span class="badge badge-emerald" style="font-size:1rem;padding:.75rem 1.5rem">نسبة التوفير: حتى 83% سنوياً</span>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="py-24 px-6 lg:px-12">
-  <div class="container">
-    <div class="section-header reveal-blur">
-      <div class="section-number">أسئلة شائعة</div>
-      <h2 class="section-title">أسئلة عن <span class="text-gradient-brown">الأداة</span></h2>
-    </div>
-    <div class="max-w-3xl mx-auto">
-      <div class="faq-item reveal-blur">
-        <button class="faq-question">
-          <span>هل النتائج دقيقة 100%؟</span>
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            النتائج تقديرية بناءً على متوسطات السوق المصري. التوفير الفعلي قد يختلف حسب تفاصيل نشاطك المحدد، لكننا نضمن توفير لا يقل عن 30% في معظم الحالات. احجز استشارة مجانية للحصول على دراسة حالة مفصلة.
-          </div>
-        </div>
-      </div>
-      <div class="faq-item reveal-blur transition-delay-100">
-        <button class="faq-question">
-          <span>ماذا لو تغيرت احتياجاتي لاحقاً؟</span>
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            يمكنك ترقية أو تخفيض باقتك في أي وقت. نحن مرنون تماماً ونتكيف مع نمو أعمالك. لا توجد عقود طويلة الأمد تجبرك على البقاء.
-          </div>
-        </div>
-      </div>
-      <div class="faq-item reveal-blur transition-delay-200">
-        <button class="faq-question">
-          <span>هل هناك تكاليف خفية؟</span>
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            لا، أسعارنا شفافة تماماً. ما تراه هو ما تدفعه. لا توجد رسوم إضافية أو مفاجآت. جميع التكاليف مذكورة بوضوح في الباقة المختارة.
-          </div>
-        </div>
-      </div>
-      <div class="faq-item reveal-blur transition-delay-300">
-        <button class="faq-question">
-          <span>متى أبدأ في التوفير؟</span>
-          <div class="faq-icon">+</div>
-        </button>
-        <div class="faq-answer">
-          <div class="faq-answer-content">
-            التوفير يبدأ من اليوم الأول. بدلاً من دفع مقدم إيجار كبير وتكاليف تأسيس باهظة، تبدأ بدفع شهري بسيط يشمل كل شيء.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="py-24 px-6 lg:px-12">
-  <div class="container">
-    <div class="glass-card p-12 text-center relative overflow-hidden reveal-blur">
-      <div class="absolute inset-0 bg-gradient-radial pointer-events-none"></div>
-      <div class="relative z-10">
-        <img src="https://fastupload.live/do.php?img=2993" alt="ENTERSOFT" class="logo-img-lg mx-auto mb-6" onerror="this.style.display='none'">
-        <h2 class="text-4xl font-bold mb-4">جاهز للبدء؟</h2>
-        <p class="text-xl text-neutral-400 mb-8 max-w-2xl mx-auto">احجز استشارة مجانية مع خبرائنا، وسنساعدك في اختيار الباقة المثالية لنشاطك.</p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="contact.html" class="btn btn-gradient-emerald btn-xl">احجز استشارتك المجانية</a>
-          <a href="https://wa.me/201159844677" class="btn btn-secondary btn-xl">تواصل عبر واتساب</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer class="footer">
-  <div class="footer-grid">
-    <div>
-      <img src="https://fastupload.live/do.php?img=2993" alt="ENTERSOFT" class="logo-img-lg mb-4" onerror="this.style.display='none'">
-      <p class="text-neutral-400 text-sm leading-relaxed">انترسوفت (ENTERSOFT) — بيئة العمل المثالية لنمو وتأسيس الشركات في مصر. نجمع لك كل ما تحتاجه للنجاح تحت سقف واحد، مع خدمة متميزة للمنطقة الاقتصادية لقناة السويس.</p>
-    </div>
-    <div>
-      <h4 class="footer-title">التنقل السريع</h4>
-      <ul class="footer-links">
-        <li><a href="index.html" class="footer-link">الرئيسية</a></li>
-        <li><a href="services.html" class="footer-link">الخدمات والحلول</a></li>
-        <li><a href="pricing.html" class="footer-link">خطط الأسعار</a></li>
-        <li><a href="faq.html" class="footer-link">مركز المساعدة</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 class="footer-title">الخدمات الأساسية</h4>
-      <ul class="footer-links">
-        <li><a href="service-company-formation.html" class="footer-link">تأسيس الشركات قانونياً</a></li>
-        <li><a href="service-virtual-office.html" class="footer-link">المقرات الافتراضية</a></li>
-        <li><a href="service-tax-accounting.html" class="footer-link">الخدمات المحاسبية</a></li>
-        <li><a href="service-marketing.html" class="footer-link">التسويق الرقمي والبرمجة</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 class="footer-title">المقر والتواصل</h4>
-      <div class="footer-contact-item"><b>العنوان:</b><span>107 شارع التحرير، أول الإسماعيلية</span></div>
-      <div class="footer-contact-item"><b>هاتف:</b><a href="tel:+201159844677" class="footer-link">+20 115 984 4677</a></div>
-      <div class="footer-contact-item"><b>هاتف:</b><a href="tel:+201159866998" class="footer-link">+20 115 986 6998</a></div>
-      <div class="footer-contact-item"><b>بريد:</b><a href="mailto:info@entersoft.tech" class="footer-link">info@entersoft.tech</a></div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div class="footer-copyright">جميع الحقوق محفوظة © 2026 ENTERSOFT L.L.C.</div>
-    <div class="footer-socials">
-      <a href="#" class="footer-social">فيسبوك</a>
-      <a href="#" class="footer-social">انستجرام</a>
-      <a href="#" class="footer-social">لينكدإن</a>
-      <a href="#" class="footer-social">تويتر</a>
-    </div>
+    <div class="f-bottom"><span>© 2026 ENTERSOFT L.L.C. جميع الحقوق محفوظة.</span><span>الإسماعيلية، مصر</span></div>
   </div>
 </footer>
-
-<a href="https://wa.me/201159844677" class="whatsapp-btn">واتساب</a>
-<button class="scroll-top-btn" aria-label="الأعلى">↑</button>
-
-<div class="cookie-banner">
-  <div class="cookie-content">
-    <p class="cookie-text">نستخدم ملفات تعريف الارتباط لتحسين تجربتك وقياس أداء الموقع. باستمرارك في التصفح فأنت توافق على سياسة الخصوصية.</p>
-    <div class="cookie-buttons">
-      <button class="btn btn-gradient-emerald btn-sm cookie-accept">موافق</button>
-      <button class="btn btn-secondary btn-sm cookie-decline">لاحقاً</button>
-    </div>
-  </div>
-</div>
-
-<script>
-(function(){
-  // ===== Calculator Logic =====
-  function g(id){return document.getElementById(id);}
-
-  function calculate(){
-    var emp = parseInt(g('employees').value) || 0;
-    var trad = 0;
-    var ent = 0;
-
-    // Office
-    if(g('needOffice').checked){
-      trad += 15000 * 12;
-      ent  += 3000 * 12;
-    }
-
-    // Employees admin cost
-    trad += emp * 5000 * 12;
-    ent  += emp * 2000 * 12;
-
-    // Accounting
-    if(g('needAccounting').checked){
-      trad += 3000 * 12;
-      ent  += 1500 * 12;
-    }
-
-    // Tax representation
-    if(g('needTax').checked){
-      trad += 5000 * 12;
-      ent  += 2000 * 12;
-    }
-
-    // Marketing
-    if(g('needMarketing').checked){
-      trad += 9000 * 12;
-      ent  += 4500 * 12;
-    }
-
-    // Website (one-time)
-    if(g('needWebsite').checked){
-      trad += 15000;
-      ent  += 8000;
-    }
-
-    // ERP (one-time)
-    if(g('needERP').checked){
-      trad += 60000;
-      ent  += 25000;
-    }
-
-    // Setup fees
-    trad += 10000;
-    ent  += 5000;
-
-    var save = Math.max(trad - ent, 0);
-    var pct  = trad > 0 ? Math.round(save / trad * 100) : 0;
-
-    g('calcResultNumber').textContent = save.toLocaleString('en-US') + ' جنيه';
-    g('calcResultDetails').innerHTML =
-      '<div class="grid grid-cols-2 gap-4">' +
-        '<div class="p-4 rounded-xl bg-white/5">' +
-          '<div class="text-sm text-neutral-400 mb-1">الطريقة التقليدية</div>' +
-          '<div class="text-xl font-bold" style="color:#f87171">' + trad.toLocaleString('en-US') + ' جنيه</div>' +
-        '</div>' +
-        '<div class="p-4 rounded-xl bg-white/5">' +
-          '<div class="text-sm text-neutral-400 mb-1">مع انترسوفت</div>' +
-          '<div class="text-xl font-bold text-emerald">' + ent.toLocaleString('en-US') + ' جنيه</div>' +
-        '</div>' +
-      '</div>' +
-      '<div style="margin-top:1rem">' +
-        '<span class="badge badge-emerald" style="font-size:.95rem;padding:.5rem 1.2rem">نسبة التوفير: ' + pct + '%</span>' +
-      '</div>';
-  }
-
-  // Attach events
-  document.querySelectorAll('#calcForm input, #calcForm select').forEach(function(el){
-    el.addEventListener('input', calculate);
-    el.addEventListener('change', calculate);
-  });
-
-  // Initial calculation
-  calculate();
-
-  // ===== FAQ Accordion =====
-  document.querySelectorAll('.faq-question').forEach(function(q){
-    q.addEventListener('click', function(){
-      var item = q.parentElement;
-      var isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
-      if(!isOpen) item.classList.add('open');
-    });
-  });
-
-  // ===== Reveal on scroll =====
-  var els = document.querySelectorAll('.reveal-blur');
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
-      });
-    },{threshold:.08});
-    els.forEach(function(el){io.observe(el);});
-  }else{
-    els.forEach(function(el){el.classList.add('visible');});
-  }
-
-  // ===== Counters =====
-  var cio = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting && !e.target.dataset.done){
-        e.target.dataset.done = 1;
-        var t = parseInt(e.target.dataset.target);
-        var pre = e.target.dataset.prefix || '';
-        var suf = e.target.dataset.suffix || '';
-        var st = null;
-        var step = function(ts){
-          if(!st) st = ts;
-          var p = Math.min((ts - st) / 1800, 1);
-          e.target.textContent = pre + Math.floor(t * p) + suf;
-          if(p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-        cio.unobserve(e.target);
-      }
-    });
-  },{threshold:.4});
-  document.querySelectorAll('[data-counter]').forEach(function(el){cio.observe(el);});
-
-  // ===== Scroll top =====
-  var st = document.querySelector('.scroll-top-btn');
-  window.addEventListener('scroll', function(){
-    if(st) st.classList.toggle('visible', window.scrollY > 500);
-  });
-  if(st) st.onclick = function(){window.scrollTo({top:0,behavior:'smooth'});};
-
-  // ===== Mobile menu =====
-  var mm = document.querySelector('.mobile-menu');
-  var ov = document.querySelector('.mobile-menu-overlay');
-  var mb = document.querySelector('.mobile-menu-btn');
-  var mc = document.querySelector('.mobile-menu-close');
-  function openM(){mm && mm.classList.add('open');ov && ov.classList.add('open');}
-  function closeM(){mm && mm.classList.remove('open');ov && ov.classList.remove('open');}
-  if(mb) mb.onclick = openM;
-  if(mc) mc.onclick = closeM;
-  if(ov) ov.onclick = closeM;
-
-  // ===== Cookie banner =====
-  var cb = document.querySelector('.cookie-banner');
-  if(cb && !localStorage.getItem('cookieConsent')){
-    setTimeout(function(){cb.classList.add('visible');}, 1500);
-  }
-  var ca = document.querySelector('.cookie-accept');
-  var cd = document.querySelector('.cookie-decline');
-  if(ca) ca.onclick = function(){localStorage.setItem('cookieConsent','1');cb.classList.remove('visible');};
-  if(cd) cd.onclick = function(){localStorage.setItem('cookieConsent','0');cb.classList.remove('visible');};
-})();
-</script>
-
-<script type="module">
-(async function(){
-  try {
-    const THREE = await import('three');
-    const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
-    
-    const canvas = document.getElementById('logo-canvas');
-    if(!canvas) return;
-    
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x000000);
-    scene.fog = new THREE.FogExp2(0x000000, 0.02);
-    
-    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0, 8);
-    
-    const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.5;
-    
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
-    scene.add(ambientLight);
-    
-    const keyLight = new THREE.SpotLight(0xffffff, 15.0);
-    keyLight.position.set(5, 8, 5);
-    keyLight.angle = Math.PI / 4;
-    keyLight.penumbra = 0.9;
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 2048;
-    keyLight.shadow.mapSize.height = 2048;
-    scene.add(keyLight);
-    
-    const rimLight = new THREE.DirectionalLight(0xe8f4f8, 8.0);
-    rimLight.position.set(-6, 4, -5);
-    scene.add(rimLight);
-    
-    const fillLight = new THREE.DirectionalLight(0xf5f5f5, 1.2);
-    fillLight.position.set(-3, -5, 3);
-    scene.add(fillLight);
-    
-    let model = null, mixer = null;
-    const clock = new THREE.Clock();
-    
-    const loader = new GLTFLoader();
-    loader.load('ener-soft-logo-3d.glb', (gltf) => {
-      model = gltf.scene;
-      scene.add(model);
-      
-      model.traverse((child) => {
-        if (child.isMesh) {
-          child.castShadow = true;
-          child.receiveShadow = true;
-          child.material = new THREE.MeshStandardMaterial({
-            color: 0xffffff,
-            roughness: 0.35,
-            metalness: 0.85,
-            flatShading: false
-          });
-        }
-      });
-      
-      const box = new THREE.Box3().setFromObject(model);
-      const size = box.getSize(new THREE.Vector3());
-      const maxDim = Math.max(size.x, size.y, size.z);
-      const scale = 6 / (maxDim > 0.0001 ? maxDim : 1);
-      model.scale.setScalar(scale);
-      
-      box.setFromObject(model);
-      const center = box.getCenter(new THREE.Vector3());
-      model.position.sub(center);
-      
-      canvas.classList.add('loaded');
-      
-      if (gltf.animations && gltf.animations.length > 0) {
-        mixer = new THREE.AnimationMixer(model);
-        gltf.animations.forEach((clip) => { mixer.clipAction(clip).play(); });
-      }
-    }, undefined, (error) => { console.error('Error:', error); });
-    
-    let mouseX = 0, mouseY = 0;
-    window.addEventListener('mousemove', (e) => {
-      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-    });
-    
-    function onResize() {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    }
-    window.addEventListener('resize', onResize);
-    
-    function animate() {
-      requestAnimationFrame(animate);
-      const delta = clock.getDelta();
-      if (mixer) mixer.update(delta);
-      if (model) {
-        model.rotation.y += 0.003;
-        model.rotation.x = mouseY * 0.15;
-        model.rotation.z = mouseX * 0.05;
-      }
-      renderer.render(scene, camera);
-    }
-    animate();
-  } catch (err) {
-    console.error('3D Error:', err);
-  }
-})();
-</script>
-
+<a href="https://wa.me/201159844677" class="wa-float" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span>واتساب</span></a>
+<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<script src="script.js?v=20261203"></script>
 </body>
 </html>
