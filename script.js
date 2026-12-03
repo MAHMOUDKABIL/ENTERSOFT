@@ -87,7 +87,7 @@ if(cf){
     const emp = Math.max(0, parseInt($('#employees').value, 10) || 0);
     let trad = 10000, ent = 5000;                 // التأسيس
     const on = id => $('#' + id).checked;
-    if(on('needOffice')){ trad += 15000 * 12; ent += 4900; }          // إيجار مكتب مقابل باقة بيزنس السنوية
+    if(on('needOffice')){ trad += 15000 * 12; ent += 5000; }          // إيجار مكتب مقابل باقة المكتب الافتراضي السنوية
     trad += emp * 5000 * 12; ent += emp * 2000 * 12;                   // تكلفة إدارية لكل موظف
     if(on('needAccounting')){ trad += 3000 * 12; ent += 1500 * 12; }
     if(on('needTax')){ trad += 5000 * 12; ent += 2000 * 12; }
