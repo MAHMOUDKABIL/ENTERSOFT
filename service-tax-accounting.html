@@ -1,749 +1,83 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="الضرائب والمحاسبة - انترسوفت: إمساك دفاتر منتظم، تقديم إقرارات ضريبية، وتمثيل قانوني أمام مصلحة الضرائب">
-  <title>الضرائب والمحاسبة | ENTERSOFT - حصانة ضريبية كاملة</title>
-  
-  <link rel="stylesheet" href="styles.css">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/examples/jsm/loaders/GLTFLoader.js": "https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"
-  }
-}
-</script>
-<style>
-#logo-canvas{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity 2s ease}
-#logo-canvas.loaded{opacity:1}
-.hero-section,.main-hero{position:relative;z-index:10}
-</style>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الضرائب والمحاسبة | انترسوفت</title>
+<meta name="description" content="خدمات الضرائب والمحاسبة في الإسماعيلية: إمساك الدفاتر، إقرارات القيمة المضافة والدخل والمرتبات، حضور الفحص.">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:title" content="الضرائب والمحاسبة | انترسوفت">
+<meta property="og:description" content="خدمات الضرائب والمحاسبة في الإسماعيلية: إمساك الدفاتر، إقرارات القيمة المضافة والدخل والمرتبات، حضور الفحص.">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" type="image/svg+xml" href="assets/mark-dark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261203">
 </head>
 <body>
-<canvas id="logo-canvas"></canvas>
-
- 
-  </div>
-
- <nav class="nav-fixed"><div class="nav-inner">
-  <a href="index.html" class="flex items-center gap-3">
-    <img src="https://fastupload.live/do.php?img=2993" alt="ENTERSOFT" class="logo-img" onerror="this.style.display='none'">
-    <span><span class="block font-bold text-lg">انترسوفت للحلول المتكاملة ودعم ريادة الاعمال </span><span class="text-xs text-neutral-500"> ش ذ م م</span></span>
-  </a>
-  <div class="nav-links">
-    <a href="index.html" class="nav-link">الرئيسية</a><a href="services.html" class="nav-link active">الخدمات</a><a href="about.html" class="nav-link">من نحن</a><a href="calculator.html" class="nav-link">أداة التوفير</a><a href="pricing.html" class="nav-link">الأسعار</a><a href="faq.html" class="nav-link">الأسئلة الشائعة</a><a href="contact.html" class="nav-link">اتصل بنا</a>
-  </div>
-  <div class="flex items-center gap-3">
-    <a href="contact.html" class="btn btn-gradient-emerald btn-md hidden sm:inline-flex">استشارة مجانية</a>
-    <button class="mobile-menu-btn" aria-label="القائمة">☰</button>
-  </div>
-</div></nav>
-<div class="mobile-menu-overlay"></div>
-<div class="mobile-menu">
-  <div class="flex items-center justify-between mb-8"><span class="font-bold text-lg">القائمة</span><button class="mobile-menu-close font-bold">✕</button></div>
-  <div class="flex flex-col gap-4">
-    <a href="index.html" class="nav-link">الرئيسية</a><a href="services.html" class="nav-link active">الخدمات</a><a href="about.html" class="nav-link">من نحن</a><a href="calculator.html" class="nav-link">أداة التوفير</a><a href="pricing.html" class="nav-link">الأسعار</a><a href="faq.html" class="nav-link">الأسئلة الشائعة</a><a href="contact.html" class="nav-link">اتصل بنا</a>
-    <a href="contact.html" class="btn btn-gradient-emerald btn-lg mt-4">استشارة مجانية</a>
+<div class="topbar">
+  <div class="container">
+    <div class="grp"><span>107 شارع التحرير، الإسماعيلية</span><span class="sep hide-s"></span><span class="hide-s">السبت إلى الخميس، 9 ص إلى 5 م</span></div>
+    <div class="grp"><a href="tel:+201159844677" class="ltr">01159844677</a><span class="sep hide-s"></span><a href="mailto:info@entersoft.tech" class="hide-s">info@entersoft.tech</a></div>
   </div>
 </div>
-</div>
-<div class="mobile-menu-overlay"></div>
-<div class="mobile-menu">
-  <div class="flex items-center justify-between mb-8">
-    <a href="index.html" class="flex items-center gap-2">
-      <img src="https://fastupload.live/do.php?img=2993" alt="ENTERSOFT" class="logo-img" onerror="this.style.display='none'">
-      <span class="company-name">
-        <span class="main-name">انترسوفت</span>
-        <span class="sub-name">ش ذ م م</span>
-      </span>
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand" aria-label="انترسوفت، الصفحة الرئيسية">
+      <img src="assets/mark-light.svg" alt="ENTERSOFT" width="52" height="46">
+      <span class="brand-txt"><b>انترسوفت</b><span>للحلول المتكاملة ودعم ريادة الأعمال</span></span>
     </a>
-    <button class="mobile-menu-close font-bold">✕</button>
+    <nav class="menu" id="menu" aria-label="القائمة الرئيسية"><a href="index.html">الرئيسية</a><a href="services.html" class="active">الخدمات</a><a href="pricing.html">الأسعار</a><a href="calculator.html">حاسبة التوفير</a><a href="about.html">من نحن</a><a href="faq.html">الأسئلة الشائعة</a><a href="contact.html">تواصل معنا</a><a href="contact.html#consult" class="cta">احجز استشارة</a></nav>
+    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
-  <div class="flex flex-col gap-4">
-    <a href="index.html" class="nav-link">الرئيسية</a>
-    <a href="services.html" class="nav-link active">الخدمات</a>
-    <a href="about.html" class="nav-link">من نحن</a>
-    <a href="calculator.html" class="nav-link">أداة التوفير</a>
-    <a href="pricing.html" class="nav-link">الأسعار</a>
-    <a href="faq.html" class="nav-link">الأسئلة الشائعة</a>
-    <a href="contact.html" class="nav-link">اتصل بنا</a>
-    <a href="contact.html" class="btn btn-gradient-emerald btn-lg mt-4">استشارة مجانية</a>
+</header>
+<main>
+<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><span class="cur">الضرائب والمحاسبة</span></nav>
+  <h1>الضرائب والمحاسبة <em>بإشراف محاسبين قانونيين</em></h1><p>إمساك الدفاتر وتقديم الإقرارات في مواعيدها، وحضور الفحص والمعاينات مع مصلحة الضرائب.</p><div class="hero-actions"><a href="contact.html#consult" class="btn btn-brown">احجز استشارة</a><a href="#prices" class="btn btn-line">الأسعار</a></div>
+</div><span class="lines" aria-hidden="true"></span></section>
+<section class="section"><div class="container split narrow-start"><div><span class="kicker">نظرة عامة</span><h2 class="h2">ملف ضريبي منظم طوال العام</h2></div><div class="prose rv"><p>النظام الضريبي في مصر متغير، وخطأ في إقرار أو تأخير في موعد قد يرتب غرامات ومقابل تأخير. لهذا يحتاج الملف الضريبي متابعة مستمرة لا موسمية.</p><p>يتولى محاسبون قانونيون ملفك من القيود اليومية حتى الإقرارات، ويحضرون معك الفحص والمعاينات ويتابعون الطعون.</p></div></div></section><section class="section s-light"><div class="container"><div class="head"><div><span class="kicker">الخدمات</span><h2 class="h2">ما نتولاه في ملفك</h2></div></div><div class="feat-grid"><div class="feat rv"><h3>إمساك الدفاتر</h3><p>اليومية والأستاذ وميزان المراجعة والقوائم المالية الدورية.</p></div><div class="feat rv"><h3>إقرارات القيمة المضافة</h3><p>إعداد الإقرارات الشهرية وتقديمها في مواعيدها وحساب الضريبة المستحقة.</p></div><div class="feat rv"><h3>إقرار ضريبة الدخل</h3><p>إعداد الإقرار السنوي وتطبيق التكاليف والإعفاءات المقررة قانونًا.</p></div><div class="feat rv"><h3>ضريبة المرتبات</h3><p>حساب الضريبة على المرتبات وإعداد الكشوف والنماذج الشهرية.</p></div><div class="feat rv"><h3>الفحص والطعون</h3><p>حضور الفحص والمعاينات، وإعداد الطعون والمذكرات أمام اللجان.</p></div><div class="feat rv"><h3>التقارير المالية</h3><p>قائمة الدخل والمركز المالي والتدفقات النقدية، شهريًا أو سنويًا.</p></div><div class="feat rv"><h3>مراجعة داخلية</h3><p>مراجعة دورية للعمليات لاكتشاف الأخطاء قبل أن تتحول إلى مشكلات.</p></div><div class="feat rv"><h3>استشارات ضريبية</h3><p>رأي في المعالجة الضريبية للعقود والعمليات قبل تنفيذها.</p></div><div class="feat rv"><h3>الفاتورة الإلكترونية</h3><p>التسجيل في المنظومة وضبط إصدار الفواتير والإيصالات.</p></div></div></div></section><section class="section"><div class="container"><div class="head"><div><span class="kicker">المواعيد الضريبية</span><h2 class="h2">مواعيد نتابعها لك</h2></div><p class="lead">مواعيد عامة للنشاط الذي تنتهي سنته المالية في 31 ديسمبر، وقد تختلف حسب طبيعة الممول.</p></div>
+<div class="tbl-wrap rv"><table class="tbl"><thead><tr><th>الإقرار</th><th>الدورية</th><th>الموعد</th></tr></thead><tbody>
+<tr><td>ضريبة القيمة المضافة</td><td>شهري</td><td>خلال الشهر التالي لانتهاء الفترة الضريبية</td></tr>
+<tr><td>الضريبة على المرتبات</td><td>شهري</td><td>خلال 15 يومًا من الشهر التالي</td></tr>
+<tr><td>ضريبة دخل الأشخاص الطبيعيين</td><td>سنوي</td><td>حتى 31 مارس</td></tr>
+<tr><td>ضريبة دخل الأشخاص الاعتبارية</td><td>سنوي</td><td>حتى 30 أبريل</td></tr>
+<tr><td>التأمينات الاجتماعية</td><td>شهري</td><td>خلال الشهر التالي</td></tr>
+</tbody></table></div></div></section><section class="section s-light" id="prices"><div class="container"><div class="head"><div><span class="kicker">الأسعار</span><h2 class="h2">باقات المحاسبة</h2></div></div><div class="plans"><div class="plan rv"><h3>الأساسية</h3><p class="for">للأنشطة الصغيرة</p>
+<div class="price"><b>1,500</b><span>جنيه / شهريًا</span></div><p class="note"></p>
+<ul><li>إمساك دفاتر بسيط</li><li>الإقرار الضريبي السنوي</li><li>تقرير مالي ربع سنوي</li><li>دعم عبر البريد</li></ul>
+<a href="https://wa.me/201159844677?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8%20%D9%88%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9%29" target="_blank" rel="noopener" class="btn btn-dark">اطلب هذه الباقة</a></div><div class="plan pop rv"><span class="tag">الأكثر طلبًا</span><h3>الاحترافية</h3><p class="for">للشركات الناشئة والمتوسطة</p>
+<div class="price"><b>3,500</b><span>جنيه / شهريًا</span></div><p class="note"></p>
+<ul><li>إمساك دفاتر متكامل</li><li>إقرارات شهرية وربع سنوية</li><li>حضور الفحص مع المصلحة</li><li>تقارير مالية شهرية</li><li>استشارة ضريبية شهرية</li><li>دعم بالهاتف وواتساب</li></ul>
+<a href="https://wa.me/201159844677?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9%20%28%D8%A7%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8%20%D9%88%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9%29" target="_blank" rel="noopener" class="btn btn-brown">اطلب هذه الباقة</a></div><div class="plan rv"><h3>الشركات</h3><p class="for">للشركات المتوسطة والكبيرة</p>
+<div class="price"><b>7,000</b><span>جنيه / شهريًا</span></div><p class="note"></p>
+<ul><li>كل ما في الاحترافية</li><li>مدير حساب مخصص</li><li>مراجعة داخلية شهرية</li><li>تدريب الموظفين</li><li>دعم بأولوية</li></ul>
+<a href="https://wa.me/201159844677?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%28%D8%A7%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8%20%D9%88%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9%29" target="_blank" rel="noopener" class="btn btn-dark">اطلب هذه الباقة</a></div></div></div></section><section class="section"><div class="container split narrow-start"><div><span class="kicker">أسئلة شائعة</span><h2 class="h2">أسئلة عن الضرائب والمحاسبة</h2></div><div class="faq"><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>ماذا أفعل إذا وصلتني مطالبة أو غرامة ضريبية؟</span><i></i></button><div class="faq-a"><div>أرسل لنا صورتها وتاريخ استلامها فورًا، لأن مواعيد الطعن محددة بالقانون. نراجع سببها، ونعد التظلم أو الطعن، ونحضر معك أمام اللجان.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>هل تقدمون إمساك الدفاتر؟</span><i></i></button><div class="faq-a"><div>نعم: اليومية والأستاذ والمخزون، والقوائم المالية الشهرية والسنوية، وميزان المراجعة والتسويات.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>كيف تضمنون تقديم الإقرارات في مواعيدها؟</span><i></i></button><div class="faq-a"><div>نبدأ تجهيز كل إقرار قبل موعده بأسبوع على الأقل، ونطلب منك المستندات الناقصة مبكرًا.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>هل أستطيع الاطلاع على ملفي في أي وقت؟</span><i></i></button><div class="faq-a"><div>نعم، نرسل لك التقارير والإقرارات المقدمة، وفي باقة الشركات يتابع معك مدير حساب مخصص.</div></div></div></div></div></section><section class="section s-light"><div class="container"><div class="head"><div><span class="kicker">خدمات مرتبطة</span><h2 class="h2">قد تحتاج أيضًا</h2></div></div><div class="svc-grid"><a href="service-company-formation.html" class="svc rv"><span class="n">01</span><h3>تأسيس الشركات</h3><p>المنشأة الفردية والشركة ذات المسئولية المحدودة وشركات التوصية والمساهمة، من العقد حتى السجل التجاري والبطاقة الضريبية وملف التأمينات.</p><span class="link">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a><a href="service-virtual-office.html" class="svc rv"><span class="n">02</span><h3>المكاتب الافتراضية</h3><p>عنوان قانوني في قلب الإسماعيلية بعقد إيجار موثق، مع استقبال المعاينات والبريد وقاعات اجتماعات.</p><span class="link">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a><a href="service-marketing.html" class="svc rv"><span class="n">04</span><h3>التسويق الرقمي</h3><p>الهوية البصرية، وإدارة صفحات التواصل، والحملات الإعلانية، وتحسين الظهور في محركات البحث.</p><span class="link">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></a></div></div></section><section class="cta-band"><div class="container">
+  <div><h2>جاهز للبدء؟</h2><p>احجز استشارة أولى نفهم فيها نشاطك ونقترح الخدمة أو الباقة المناسبة، ثم نرسل لك عرضًا واضحًا قبل أي التزام.</p></div>
+  <div class="acts on-dark"><a href="contact.html#consult" class="btn btn-brown">احجز استشارة</a><a href="https://wa.me/201159844677" target="_blank" rel="noopener" class="btn btn-line"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg> واتساب</a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-brand">
+        <img src="assets/logo-light.svg" alt="ENTERSOFT" width="94" height="92">
+        <p>انترسوفت للحلول المتكاملة ودعم ريادة الأعمال، شركة ذات مسئولية محدودة. تأسيس الشركات والمكاتب الافتراضية والضرائب والتسويق والبرمجة، من مقر واحد في الإسماعيلية.</p>
+      </div>
+      <div><h4>الخدمات</h4><ul><li><a href="service-company-formation.html">تأسيس الشركات</a></li><li><a href="service-virtual-office.html">المكاتب الافتراضية</a></li><li><a href="service-tax-accounting.html">الضرائب والمحاسبة</a></li><li><a href="service-marketing.html">التسويق الرقمي</a></li><li><a href="service-digital.html">البرمجة والتحول الرقمي</a></li></ul></div>
+      <div><h4>الشركة</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="pricing.html">الأسعار</a></li><li><a href="calculator.html">حاسبة التوفير</a></li><li><a href="faq.html">الأسئلة الشائعة</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+      <div><h4>التواصل</h4><ul>
+        <li>107 شارع التحرير، الإسماعيلية أول، محافظة الإسماعيلية</li>
+        <li><a href="tel:+201159844677" class="ltr">01159844677</a> · <a href="tel:+201159866998" class="ltr">01159866998</a></li>
+        <li><a href="mailto:info@entersoft.tech">info@entersoft.tech</a></li>
+        <li><a href="https://wa.me/201159844677" target="_blank" rel="noopener">واتساب</a></li>
+      </ul></div>
+    </div>
+    <div class="f-bottom"><span>© 2026 ENTERSOFT L.L.C. جميع الحقوق محفوظة.</span><span>الإسماعيلية، مصر</span></div>
   </div>
-</div>
-  <!-- Mobile Menu -->
-  <div class="mobile-menu-overlay"></div>
-  <div class="mobile-menu">
-    <div class="flex items-center justify-between mb-8">
-      <div class="font-bold text-lg">القائمة</div>
-      <button class="mobile-menu-close" aria-label="إغلاق">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
-    </div>
-    <div class="flex flex-col gap-4">
-      <a href="index.html" class="nav-link">الرئيسية</a>
-      <a href="services.html" class="nav-link">الخدمات</a>
-      <a href="about.html" class="nav-link">من نحن</a>
-      <a href="calculator.html" class="nav-link">أداة التوفير</a>
-      <a href="pricing.html" class="nav-link">الأسعار</a>
-      <a href="faq.html" class="nav-link">الأسئلة الشائعة</a>
-      <a href="contact.html" class="nav-link">اتصل بنا</a>
-      <a href="contact.html" class="btn btn-gradient-emerald btn-lg mt-4">استشارة مجانية</a>
-    </div>
-  </div>
-
-  <!-- Page Header -->
-  <section class="page-header">
-    <div class="absolute inset-0 z-0 pointer-events-none">
-      <div class="grid-background absolute inset-0 animate-grid-move"></div>
-      <div class="bg-gradient-radial absolute inset-0"></div>
-    </div>
-    
-    <div class="container relative z-10">
-      <div class="breadcrumb reveal-blur">
-        <a href="index.html">الرئيسية</a>
-        <span class="breadcrumb-separator">/</span>
-        <a href="services.html">الخدمات</a>
-        <span class="breadcrumb-separator">/</span>
-        <span>الضرائب والمحاسبة</span>
-      </div>
-      
-      <div class="flex items-center justify-center gap-3 mb-6 reveal-blur">
-        <div class="w-16 h-16 rounded-2xl bg-orange/10 border border-orange/20 flex items-center justify-center">
-          <span class="text-3xl">📊</span>
-        </div>
-      </div>
-      
-      <h1 class="page-header-title reveal-blur transition-delay-100">
-        الضرائب والمحاسبة<br/><span class="text-gradient-emerald">حصانة ضريبية كاملة</span>
-      </h1>
-      
-      <p class="page-header-subtitle reveal-blur transition-delay-200">
-        فريق من المحاسبين القانونيين المعتمدين يتولى إدارة ملفك الضريبي والمحاسبي بالكامل. من إمساك الدفاتر إلى تقديم الإقرارات وتمثيلك أمام لجان الفحص.
-      </p>
-      
-      <div class="flex items-center justify-center gap-4 mt-8 reveal-blur transition-delay-300">
-        <a href="contact.html" class="btn btn-gradient-emerald btn-xl">
-          ابدأ الآن
-        </a>
-        <a href="#pricing" class="btn btn-secondary btn-xl">
-          عرض الأسعار
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Service Overview -->
-  <section class="py-24 px-6 lg:px-12">
-    <div class="container">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <div class="reveal-blur">
-          <div class="section-number">لماذا تحتاجنا؟</div>
-          <h2 class="text-3xl lg:text-4xl font-bold mb-6">
-            الضرائب ليست كابوساً<br/><span class="text-gradient-emerald">مع الفريق الصحيح</span>
-          </h2>
-          
-          <p class="text-neutral-400 leading-relaxed mb-6">
-            في مصر، النظام الضريبي معقد ومتغير باستمرار. خطأ واحد في الإقرار أو تأخير يوم واحد في التقديم قد يكلفك غرامات باهظة. لهذا تحتاج فريقاً متخصصاً يحمي ملفك الضريبي.
-          </p>
-          
-          <p class="text-neutral-400 leading-relaxed mb-6">
-            فريقنا من المحاسبين القانونيين المعتمدين يتولى كل شيء: من إمساك الدفاتر اليومية إلى تقديم الإقرارات وتمثيلك أمام لجان الفحص والمحاكم الضريبية.
-          </p>
-          
-          <div class="grid grid-cols-2 gap-4 mt-8">
-            <div class="stat-card">
-              <div class="stat-number">98%</div>
-              <div class="stat-label">نسبة نجاح التظلمات</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-number">0</div>
-              <div class="stat-label">غرامات على عملائنا</div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="reveal-blur transition-delay-200">
-          <div class="relative">
-            <div class="absolute -inset-4 bg-gradient-to-r from-orange/20 to-emerald/20 rounded-3xl blur-2xl"></div>
-            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=600&fit=crop" alt="الضرائب والمحاسبة" class="relative rounded-3xl img-grayscale">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Services Included -->
-  <section class="py-24 px-6 lg:px-12 relative">
-    <div class="absolute inset-0 bg-gradient-radial pointer-events-none"></div>
-    
-    <div class="container relative z-10">
-      <div class="section-header reveal-blur">
-        <div class="section-number">خدماتنا المحاسبية</div>
-        <h2 class="section-title">كل ما تحتاجه<br/><span class="text-gradient-emerald">تحت سقف واحد</span></h2>
-      </div>
-      
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-        
-        <div class="feature-card reveal-blur">
-          <div class="feature-icon">📒</div>
-          <h3 class="feature-title">إمساك الدفاتر المحاسبية</h3>
-          <p class="feature-desc">
-            سجل يومية، دفتر أستاذ، ميزان مراجعة، وقوائم مالية دورية. نستخدم أحدث البرامج المحاسبية المعتمدة من مصلحة الضرائب المصرية.
-          </p>
-        </div>
-        
-        <div class="feature-card reveal-blur transition-delay-100">
-          <div class="feature-icon">📋</div>
-          <h3 class="feature-title">إقرارات ضريبة القيمة المضافة</h3>
-          <p class="feature-desc">
-            إعداد وتقديم إقرارات ضريبة القيمة المضافة الشهرية أو الربع سنوية في مواعيدها القانونية، مع حساب الضريبة المستحقة بدقة.
-          </p>
-        </div>
-        
-        <div class="feature-card reveal-blur transition-delay-200">
-          <div class="feature-icon">📊</div>
-          <h3 class="feature-title">إقرار ضريبة الدخل السنوي</h3>
-          <p class="feature-desc">
-            إعداد وتقديم الإقرار الضريبي السنوي بدقة واحترافية، مع استغلال جميع الإعفاءات والخصومات القانونية المتاحة لك.
-          </p>
-        </div>
-        
-        <div class="feature-card reveal-blur">
-          <div class="feature-icon">🛡️</div>
-          <h3 class="feature-title">التمثيل القانوني</h3>
-          <p class="feature-desc">
-            حضور لجان الفحص والمعاينات نيابة عنك، وتقديم التظلمات والاعتراضات القانونية، وتمثيلك أمام المحاكم الضريبية.
-          </p>
-        </div>
-        
-        <div class="feature-card reveal-blur transition-delay-100">
-          <div class="feature-icon">💼</div>
-          <h3 class="feature-title">ضرائب المرتبات</h3>
-          <p class="feature-desc">
-            حساب وتقديم ضرائب المرتبات المستحقة على الموظفين شهرياً، مع إعداد كشوف المرتبات والتقارير المطلوبة.
-          </p>
-        </div>
-        
-        <div class="feature-card reveal-blur transition-delay-200">
-          <div class="feature-icon">📈</div>
-          <h3 class="feature-title">التقارير المالية</h3>
-          <p class="feature-desc">
-            تقارير مالية شهرية وسنوية مفصلة تشمل قائمة الدخل، الميزانية العمومية، وقائمة التدفقات النقدية.
-          </p>
-        </div>
-        
-        <div class="feature-card reveal-blur">
-          <div class="feature-icon">🔍</div>
-          <h3 class="feature-title">مراجعة داخلية</h3>
-          <p class="feature-desc">
-            مراجعة دورية للعمليات المالية للتأكد من صحتها واكتشاف أي أخطاء أو مخالفات قبل أن تتحول لمشاكل.
-          </p>
-        </div>
-        
-        <div class="feature-card reveal-blur transition-delay-100">
-          <div class="feature-icon">💡</div>
-          <h3 class="feature-title">استشارات ضريبية</h3>
-          <p class="feature-desc">
-            استشارات ضريبية مستمرة لمساعدتك في اتخاذ القرارات المالية الصحيحة وتقليل العبء الضريبي قانونياً.
-          </p>
-        </div>
-        
-        <div class="feature-card reveal-blur transition-delay-200">
-          <div class="feature-icon">📱</div>
-          <h3 class="feature-title">بوابة إلكترونية</h3>
-          <p class="feature-desc">
-            وصول إلكتروني لملفك المحاسبي في أي وقت. تقارير فورية، فواتير، وإقرارات كلها في مكان واحد.
-          </p>
-        </div>
-        
-      </div>
-    </div>
-  </section>
-
-  <!-- Tax Calendar -->
-  <section class="py-24 px-6 lg:px-12">
-    <div class="container">
-      <div class="section-header reveal-blur">
-        <div class="section-number">التقويم الضريبي</div>
-        <h2 class="section-title">مواعيد <span class="text-gradient-emerald">الإقرارات</span></h2>
-        <p class="section-subtitle">
-          نلتزم بجميع المواعيد القانونية لتجنب أي غرامات
-        </p>
-      </div>
-      
-      <div class="overflow-x-auto reveal-blur">
-        <table class="w-full min-w-[700px]">
-          <thead>
-            <tr class="border-b border-white/10">
-              <th class="text-right p-4 text-neutral-400 font-medium">نوع الإقرار</th>
-              <th class="text-center p-4 text-neutral-400 font-medium">الفترة</th>
-              <th class="text-center p-4 text-neutral-400 font-medium">الموعد النهائي</th>
-              <th class="text-center p-4 text-neutral-400 font-medium">الحالة</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="border-b border-white/5">
-              <td class="p-4">ضريبة القيمة المضافة (شهري)</td>
-              <td class="p-4 text-center text-neutral-400">شهري</td>
-              <td class="p-4 text-center">نهاية الشهر التالي</td>
-              <td class="p-4 text-center"><span class="badge badge-emerald">نديره لك</span></td>
-            </tr>
-            <tr class="border-b border-white/5">
-              <td class="p-4">ضريبة القيمة المضافة (ربع سنوي)</td>
-              <td class="p-4 text-center text-neutral-400">ربع سنوي</td>
-              <td class="p-4 text-center">نهاية الشهر التالي للربع</td>
-              <td class="p-4 text-center"><span class="badge badge-emerald">نديره لك</span></td>
-            </tr>
-            <tr class="border-b border-white/5">
-              <td class="p-4">ضريبة الدخل السنوية</td>
-              <td class="p-4 text-center text-neutral-400">سنوي</td>
-              <td class="p-4 text-center">30 أبريل</td>
-              <td class="p-4 text-center"><span class="badge badge-emerald">نديره لك</span></td>
-            </tr>
-            <tr class="border-b border-white/5">
-              <td class="p-4">ضرائب المرتبات</td>
-              <td class="p-4 text-center text-neutral-400">شهري</td>
-              <td class="p-4 text-center">خلال 15 يوم</td>
-              <td class="p-4 text-center"><span class="badge badge-emerald">نديره لك</span></td>
-            </tr>
-            <tr>
-              <td class="p-4">التأمينات الاجتماعية</td>
-              <td class="p-4 text-center text-neutral-400">شهري</td>
-              <td class="p-4 text-center">نهاية الشهر</td>
-              <td class="p-4 text-center"><span class="badge badge-emerald">نديره لك</span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Pricing Section -->
-  <section id="pricing" class="py-24 px-6 lg:px-12 relative">
-    <div class="absolute inset-0 bg-gradient-radial pointer-events-none"></div>
-    
-    <div class="container relative z-10">
-      <div class="section-header reveal-blur">
-        <div class="section-number">الأسعار</div>
-        <h2 class="section-title">باقات <span class="text-gradient-emerald">المحاسبة</span></h2>
-      </div>
-      
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-        
-        <div class="pricing-card reveal-blur">
-          <div class="pricing-name">الباقة الأساسية</div>
-          <div class="pricing-desc">للأنشطة الصغيرة</div>
-          
-          <div class="pricing-price">
-            <span class="pricing-amount">1,500</span>
-            <span class="pricing-currency">جنيه</span>
-            <span class="pricing-period">/شهرياً</span>
-          </div>
-          
-          <ul class="pricing-features">
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>إمساك دفاتر بسيط</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>إقرار ضريبي سنوي</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>تقرير مالي ربع سنوي</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>دعم عبر البريد</span>
-            </li>
-          </ul>
-          
-          <a href="contact.html" class="btn btn-secondary btn-lg w-full">اشترك الآن</a>
-        </div>
-        
-        <div class="pricing-card featured reveal-blur transition-delay-100">
-          <div class="pricing-name">الباقة الاحترافية</div>
-          <div class="pricing-desc">الأكثر طلباً</div>
-          
-          <div class="pricing-price">
-            <span class="pricing-amount">3,500</span>
-            <span class="pricing-currency">جنيه</span>
-            <span class="pricing-period">/شهرياً</span>
-          </div>
-          
-          <ul class="pricing-features">
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>إمساك دفاتر متكامل</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>إقرارات ضريبية شهرية/ربع سنوية</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>تمثيل قانوني أمام الضرائب</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>تقارير مالية شهرية</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>دعم عبر الهاتف والواتساب</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>استشارة ضريبية شهرية</span>
-            </li>
-          </ul>
-          
-          <a href="contact.html" class="btn btn-gradient-emerald btn-lg w-full">اشترك الآن</a>
-        </div>
-        
-        <div class="pricing-card reveal-blur transition-delay-200">
-          <div class="pricing-name">باقة الشركات</div>
-          <div class="pricing-desc">للشركات المتوسطة والكبيرة</div>
-          
-          <div class="pricing-price">
-            <span class="pricing-amount">7,000</span>
-            <span class="pricing-currency">جنيه</span>
-            <span class="pricing-period">/شهرياً</span>
-          </div>
-          
-          <ul class="pricing-features">
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>كل مزايا الباقة الاحترافية</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>مدير حساب مخصص</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>مراجعة داخلية شهرية</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>بوابة إلكترونية لملفك</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>تدريب الموظفين</span>
-            </li>
-            <li class="pricing-feature">
-              <div class="pricing-feature-icon">✓</div>
-              <span>دعم أولوية 24/7</span>
-            </li>
-          </ul>
-          
-          <a href="contact.html" class="btn btn-secondary btn-lg w-full">اشترك الآن</a>
-        </div>
-        
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="py-24 px-6 lg:px-12">
-    <div class="container">
-      <div class="section-header reveal-blur">
-        <div class="section-number">أسئلة شائعة</div>
-        <h2 class="section-title">أسئلة عن <span class="text-gradient-emerald">المحاسبة</span></h2>
-      </div>
-      
-      <div class="max-w-3xl mx-auto">
-        <div class="faq-item reveal-blur">
-          <button class="faq-question">
-            <span>ماذا لو جاءتني غرامة ضريبية؟</span>
-            <div class="faq-icon">+</div>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-content">
-              لا تقلق! فريقنا القانوني والمحاسبي يحلل سبب الغرامة بدقة، ويتقدم بالتظلمات والاعتراضات القانونية، ويمثلك أمام لجان الفحص والمحاكم الضريبية. لدينا سجل حافل في تقليل الغرامات بنسب تصل إلى 70-90% في كثير من الحالات.
-            </div>
-          </div>
-        </div>
-        
-        <div class="faq-item reveal-blur transition-delay-100">
-          <button class="faq-question">
-            <span>هل تقدمون خدمات إمساك الدفاتر؟</span>
-            <div class="faq-icon">+</div>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-content">
-              نعم، نقدم خدمات محاسبية متكاملة تشمل إمساك دفاتر المحاسبة (يومية، أستاذ، مخزون)، إعداد القوائم المالية الشهرية والسنوية، ميزان المراجعة والتسويات، وتقارير التحليل المالي. نستخدم أحدث البرامج المحاسبية المعتمدة من مصلحة الضرائب.
-            </div>
-          </div>
-        </div>
-        
-        <div class="faq-item reveal-blur transition-delay-200">
-          <button class="faq-question">
-            <span>كيف أضمن أن إقراراتي تُقدم في مواعيدها؟</span>
-            <div class="faq-icon">+</div>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-content">
-              لدينا نظام تذكير آلي يتابع جميع المواعيد القانونية. قبل كل موعد نهائي بأسبوع، نبدأ في تجهيز الإقرار ومراجعته. نضمن لك تقديم جميع الإقرارات في مواعيدها دون أي تأخير. وفي حال وجود أي ظرف طارئ، نتقدم بطلب مد مهلة قانوني.
-            </div>
-          </div>
-        </div>
-        
-        <div class="faq-item reveal-blur transition-delay-300">
-          <button class="faq-question">
-            <span>هل يمكنني الوصول لملفي المحاسبي إلكترونياً؟</span>
-            <div class="faq-icon">+</div>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-content">
-              نعم! في الباقات الاحترافية وباقات الشركات، نوفر لك بوابة إلكترونية آمنة تصل من خلالها لملفك المحاسبي في أي وقت. يمكنك الاطلاع على التقارير، الفواتير، الإقرارات، والميزانيات من هاتفك أو حاسوبك.
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="py-24 px-6 lg:px-12">
-    <div class="container">
-      <div class="glass-card p-12 text-center relative overflow-hidden reveal-blur">
-        <div class="absolute inset-0 bg-gradient-radial pointer-events-none"></div>
-        <div class="relative z-10">
-          <h2 class="text-4xl lg:text-5xl font-bold mb-4">
-            احمِ ملفك الضريبي الآن
-          </h2>
-          <p class="text-xl text-neutral-400 mb-8 max-w-2xl mx-auto">
-            لا تنتظر حتى تأتي الغرامة. احجز استشارة مجانية واحصل على تقييم مجاني لملفك الضريبي.
-          </p>
-          <a href="contact.html" class="btn btn-gradient-emerald btn-xl">
-            احجز استشارتك المجانية
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-emerald/20">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M3 21V7L12 2L21 7V21H15V13H9V21H3Z" fill="currentColor" class="text-emerald"/>
-            </svg>
-          </div>
-          <div>
-            <div class="font-bold text-lg">ENTERSOFT</div>
-            <div class="text-xs text-neutral-500">انترسوفت</div>
-          </div>
-        </div>
-        <p class="text-neutral-400 text-sm leading-relaxed">
-          بيئة العمل المثالية لنمو وتأسيس الشركات في مصر. نجمع لك كل ما تحتاجه للنجاح تحت سقف واحد، مع خدمة متميزة للمنطقة الاقتصادية لقناة السويس.
-        </p>
-      </div>
-      
-      <div>
-        <h4 class="footer-title">التنقل السريع</h4>
-        <ul class="footer-links">
-          <li><a href="index.html" class="footer-link">الرئيسية</a></li>
-          <li><a href="services.html" class="footer-link">الخدمات والحلول</a></li>
-          <li><a href="pricing.html" class="footer-link">خطط الأسعار</a></li>
-          <li><a href="faq.html" class="footer-link">مركز المساعدة</a></li>
-          <li><a href="about.html" class="footer-link">من نحن</a></li>
-        </ul>
-      </div>
-      
-      <div>
-        <h4 class="footer-title">الخدمات الأساسية</h4>
-        <ul class="footer-links">
-          <li><a href="service-company-formation.html" class="footer-link">تأسيس الشركات قانونياً</a></li>
-          <li><a href="service-virtual-office.html" class="footer-link">المقرات الافتراضية</a></li>
-          <li><a href="service-tax-accounting.html" class="footer-link">الخدمات المحاسبية</a></li>
-          <li><a href="service-marketing.html" class="footer-link">التسويق الرقمي</a></li>
-          <li><a href="service-digital.html" class="footer-link">البرمجة والتحول الرقمي</a></li>
-        </ul>
-      </div>
-      
-      <div>
-        <h4 class="footer-title">المقر والتواصل</h4>
-        <div class="footer-contact-item">
-          <span>📍</span>
-          <span>107 شارع التحرير، أول الإسماعيلية</span>
-        </div>
-        <div class="footer-contact-item">
-          <span>📞</span>
-          <a href="tel:+201159844677" class="footer-link">+20 115 984 4677</a>
-        </div>
-        <div class="footer-contact-item">
-          <span>📞</span>
-          <a href="tel:+201159866998" class="footer-link">+20 115 986 6998</a>
-        </div>
-        <div class="footer-contact-item">
-          <span>✉️</span>
-          <a href="mailto:info@entersoft.tech" class="footer-link">info@entersoft.tech</a>
-        </div>
-      </div>
-    </div>
-    
-    <div class="footer-bottom">
-      <div class="footer-copyright">
-        جميع الحقوق محفوظة © 2026 ENTERSOFT L.L.C. | صنع بإتقان في الإسماعيلية
-      </div>
-      <div class="footer-socials">
-        <a href="#" class="footer-social" aria-label="Facebook">📘</a>
-        <a href="#" class="footer-social" aria-label="Instagram">📷</a>
-        <a href="#" class="footer-social" aria-label="LinkedIn">💼</a>
-        <a href="#" class="footer-social" aria-label="Twitter">🐦</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- WhatsApp Button -->
-  <a href="https://wa.me/201159844677" class="whatsapp-btn" aria-label="WhatsApp">💬</a>
-
-  <!-- Scroll to Top -->
-  <button class="scroll-top-btn" aria-label="العودة للأعلى">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M18 15L12 9L6 15"/>
-    </svg>
-  </button>
-
-  <!-- Cookie Banner -->
-  <div class="cookie-banner">
-    <div class="cookie-content">
-      <p class="cookie-text">
-        نستخدم ملفات تعريف الارتباط لتحسين تجربتك وقياس أداء الموقع. باستمرارك في التصفح فأنت توافق على سياسة الخصوصية.
-      </p>
-      <div class="cookie-buttons">
-        <button class="btn btn-gradient-emerald btn-sm cookie-accept">موافق</button>
-        <button class="btn btn-secondary btn-sm cookie-decline">لاحقاً</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-
-<script type="module">
-(async function(){
-  try {
-    const THREE = await import('three');
-    const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
-    
-    const canvas = document.getElementById('logo-canvas');
-    if(!canvas) return;
-    
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x000000);
-    scene.fog = new THREE.FogExp2(0x000000, 0.02);
-    
-    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
-    camera.position.set(0, 0, 8);
-    
-    const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.5;
-    
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
-    scene.add(ambientLight);
-    
-    const keyLight = new THREE.SpotLight(0xffffff, 15.0);
-    keyLight.position.set(5, 8, 5);
-    keyLight.angle = Math.PI / 4;
-    keyLight.penumbra = 0.9;
-    keyLight.castShadow = true;
-    keyLight.shadow.mapSize.width = 2048;
-    keyLight.shadow.mapSize.height = 2048;
-    scene.add(keyLight);
-    
-    const rimLight = new THREE.DirectionalLight(0xe8f4f8, 8.0);
-    rimLight.position.set(-6, 4, -5);
-    scene.add(rimLight);
-    
-    const fillLight = new THREE.DirectionalLight(0xf5f5f5, 1.2);
-    fillLight.position.set(-3, -5, 3);
-    scene.add(fillLight);
-    
-    let model = null, mixer = null;
-    const clock = new THREE.Clock();
-    
-    const loader = new GLTFLoader();
-    loader.load('ener-soft-logo-3d.glb', (gltf) => {
-      model = gltf.scene;
-      scene.add(model);
-      
-      model.traverse((child) => {
-        if (child.isMesh) {
-          child.castShadow = true;
-          child.receiveShadow = true;
-          child.material = new THREE.MeshStandardMaterial({
-            color: 0xffffff,
-            roughness: 0.35,
-            metalness: 0.85,
-            flatShading: false
-          });
-        }
-      });
-      
-      const box = new THREE.Box3().setFromObject(model);
-      const size = box.getSize(new THREE.Vector3());
-      const maxDim = Math.max(size.x, size.y, size.z);
-      const scale = 6 / (maxDim > 0.0001 ? maxDim : 1);
-      model.scale.setScalar(scale);
-      
-      box.setFromObject(model);
-      const center = box.getCenter(new THREE.Vector3());
-      model.position.sub(center);
-      
-      canvas.classList.add('loaded');
-      
-      if (gltf.animations && gltf.animations.length > 0) {
-        mixer = new THREE.AnimationMixer(model);
-        gltf.animations.forEach((clip) => { mixer.clipAction(clip).play(); });
-      }
-    }, undefined, (error) => { console.error('Error:', error); });
-    
-    let mouseX = 0, mouseY = 0;
-    window.addEventListener('mousemove', (e) => {
-      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-    });
-    
-    function onResize() {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    }
-    window.addEventListener('resize', onResize);
-    
-    function animate() {
-      requestAnimationFrame(animate);
-      const delta = clock.getDelta();
-      if (mixer) mixer.update(delta);
-      if (model) {
-        model.rotation.y += 0.003;
-        model.rotation.x = mouseY * 0.15;
-        model.rotation.z = mouseX * 0.05;
-      }
-      renderer.render(scene, camera);
-    }
-    animate();
-  } catch (err) {
-    console.error('3D Error:', err);
-  }
-})();
-</script>
-
+</footer>
+<a href="https://wa.me/201159844677" class="wa-float" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span>واتساب</span></a>
+<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<script src="script.js?v=20261203"></script>
 </body>
 </html>

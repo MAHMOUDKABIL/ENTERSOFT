@@ -1,519 +1,67 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="الأسئلة الشائعة - انترسوفت: إجابات على أكثر الأسئلة تكراراً حول تأسيس الشركات والمكاتب الافتراضية والمحاسبة">
-  <title>الأسئلة الشائعة | ENTERSOFT - مركز المساعدة</title>
-  
-  <link rel="stylesheet" href="styles.css">
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/examples/jsm/loaders/GLTFLoader.js": "https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"
-  }
-}
-</script>
-<style>
-#logo-canvas{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:100vw;height:100vh;z-index:1;pointer-events:none;opacity:0;transition:opacity 2s ease}
-#logo-canvas.loaded{opacity:1}
-.hero-section,.main-hero{position:relative;z-index:10}
-</style>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأسئلة الشائعة | انترسوفت</title>
+<meta name="description" content="إجابات عن تأسيس الشركات والمكاتب الافتراضية والضرائب والأسعار في انترسوفت.">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:title" content="الأسئلة الشائعة | انترسوفت">
+<meta property="og:description" content="إجابات عن تأسيس الشركات والمكاتب الافتراضية والضرائب والأسعار في انترسوفت.">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" type="image/svg+xml" href="assets/mark-dark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="styles.css?v=20261203">
 </head>
 <body>
-<canvas id="logo-canvas"></canvas>
-
-
-  <nav class="nav-fixed"><div class="nav-inner">
-  <a href="index.html" class="flex items-center gap-3">
-    <img src="https://fastupload.live/do.php?img=2993" alt="ENTERSOFT" class="logo-img" onerror="this.style.display='none'">
-    <span><span class="block font-bold text-lg">انترسوفت للحلول المتكاملة ودعم ريادة الاعمال </span><span class="text-xs text-neutral-500"> ش ذ م م</span></span>
-  </a>
-  <div class="nav-links">
-    <a href="index.html" class="nav-link">الرئيسية</a><a href="services.html" class="nav-link">الخدمات</a><a href="about.html" class="nav-link">من نحن</a><a href="calculator.html" class="nav-link">أداة التوفير</a><a href="pricing.html" class="nav-link">الأسعار</a><a href="faq.html" class="nav-link active">الأسئلة الشائعة</a><a href="contact.html" class="nav-link">اتصل بنا</a>
-  </div>
-  <div class="flex items-center gap-3">
-    <a href="contact.html" class="btn btn-gradient-emerald btn-md hidden sm:inline-flex">استشارة مجانية</a>
-    <button class="mobile-menu-btn" aria-label="القائمة">☰</button>
-  </div>
-</div></nav>
-<div class="mobile-menu-overlay"></div>
-<div class="mobile-menu">
-  <div class="flex items-center justify-between mb-8"><span class="font-bold text-lg">القائمة</span><button class="mobile-menu-close font-bold">✕</button></div>
-  <div class="flex flex-col gap-4">
-    <a href="index.html" class="nav-link">الرئيسية</a><a href="services.html" class="nav-link">الخدمات</a><a href="about.html" class="nav-link">من نحن</a><a href="calculator.html" class="nav-link">أداة التوفير</a><a href="pricing.html" class="nav-link">الأسعار</a><a href="faq.html" class="nav-link active">الأسئلة الشائعة</a><a href="contact.html" class="nav-link">اتصل بنا</a>
-    <a href="contact.html" class="btn btn-gradient-emerald btn-lg mt-4">استشارة مجانية</a>
+<div class="topbar">
+  <div class="container">
+    <div class="grp"><span>107 شارع التحرير، الإسماعيلية</span><span class="sep hide-s"></span><span class="hide-s">السبت إلى الخميس، 9 ص إلى 5 م</span></div>
+    <div class="grp"><a href="tel:+201159844677" class="ltr">01159844677</a><span class="sep hide-s"></span><a href="mailto:info@entersoft.tech" class="hide-s">info@entersoft.tech</a></div>
   </div>
 </div>
-
-  <!-- Mobile Menu -->
-  <div class="mobile-menu-overlay"></div>
-  <div class="mobile-menu">
-    <div class="flex items-center justify-between mb-8">
-      <div class="font-bold text-lg">القائمة</div>
-      <button class="mobile-menu-close" aria-label="إغلاق">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
-    </div>
-    <div class="flex flex-col gap-4">
-      <a href="index.html" class="nav-link">الرئيسية</a>
-      <a href="services.html" class="nav-link">الخدمات</a>
-      <a href="about.html" class="nav-link">من نحن</a>
-      <a href="calculator.html" class="nav-link">أداة التوفير</a>
-      <a href="pricing.html" class="nav-link">الأسعار</a>
-      <a href="faq.html" class="nav-link">الأسئلة الشائعة</a>
-      <a href="contact.html" class="nav-link">اتصل بنا</a>
-      <a href="contact.html" class="btn btn-gradient-emerald btn-lg mt-4">استشارة مجانية</a>
-    </div>
+<header class="site-header">
+  <div class="container nav">
+    <a href="index.html" class="brand" aria-label="انترسوفت، الصفحة الرئيسية">
+      <img src="assets/mark-light.svg" alt="ENTERSOFT" width="52" height="46">
+      <span class="brand-txt"><b>انترسوفت</b><span>للحلول المتكاملة ودعم ريادة الأعمال</span></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="القائمة الرئيسية"><a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="pricing.html">الأسعار</a><a href="calculator.html">حاسبة التوفير</a><a href="about.html">من نحن</a><a href="faq.html" class="active">الأسئلة الشائعة</a><a href="contact.html">تواصل معنا</a><a href="contact.html#consult" class="cta">احجز استشارة</a></nav>
+    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
-
-  <!-- Page Header -->
-  <section class="page-header">
-    <div class="absolute inset-0 z-0 pointer-events-none">
-      <div class="grid-background absolute inset-0 animate-grid-move"></div>
-      <div class="bg-gradient-radial absolute inset-0"></div>
-    </div>
-    
-    <div class="container relative z-10">
-      <div class="breadcrumb reveal-blur">
-        <a href="index.html">الرئيسية</a>
-        <span class="breadcrumb-separator">/</span>
-        <span>الأسئلة الشائعة</span>
+</header>
+<main>
+<section class="page-hero"><div class="container">
+  <nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><span class="cur">الأسئلة الشائعة</span></nav>
+  <h1>الأسئلة الشائعة</h1><p>إجابات عن أكثر ما يسأله عملاؤنا. إذا لم تجد إجابتك، تواصل معنا مباشرة.</p>
+</div><span class="lines" aria-hidden="true"></span></section>
+<section class="section"><div class="container" style="max-width:900px"><div class="faq-group rv"><h2>تأسيس الشركات</h2><div class="faq"><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>ما أنواع الشركات التي يمكنني تأسيسها؟</span><i></i></button><div class="faq-a"><div>أهم الأشكال القانونية:<ul><li>منشأة فردية: لمن يعمل بمفرده</li><li>شركة ذات مسئولية محدودة: الأكثر شيوعًا وتحمي أموالك الشخصية</li><li>شركة مساهمة: للمشروعات الكبيرة</li><li>شركة توصية: تجمع شركاء متضامنين وموصين</li></ul>ونساعدك في اختيار الأنسب لنشاطك.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>كم تستغرق عملية التأسيس؟</span><i></i></button><div class="faq-a"><div><ul><li>منشأة فردية: 3 إلى 5 أيام عمل</li><li>ذات مسئولية محدودة: 7 إلى 14 يوم عمل</li><li>شركة مساهمة: 21 إلى 30 يوم عمل</li></ul></div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>ما المستندات المطلوبة؟</span><i></i></button><div class="faq-a"><div><ul><li>صورة بطاقة الرقم القومي</li><li>عقد إيجار موثق أو عقد ملكية للمقر</li><li>عقد الشركة للشركات</li><li>شهادة مزاولة المهنة للمهن المنظمة</li><li>الموافقات الأمنية لبعض الأنشطة</li></ul>ونجهز النماذج الرسمية نيابة عنك.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>هل يمكنني التأسيس دون مقر فعلي؟</span><i></i></button><div class="faq-a"><div>نعم، بعنوان قانوني وعقد إيجار موثق من خلال خدمة المكاتب الافتراضية.</div></div></div></div></div><div class="faq-group rv"><h2>المكاتب الافتراضية</h2><div class="faq"><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>ما المكتب الافتراضي؟</span><i></i></button><div class="faq-a"><div>عنوان قانوني تستخدمه لتسجيل شركتك دون استئجار مكتب فعلي، ويشمل:<ul><li>عقد إيجار موثق</li><li>استقبال البريد والمراسلات</li><li>استقبال لجان المعاينة</li><li>قاعات اجتماعات حسب الباقة</li><li>رد هاتفي في باقتي بيزنس وبروفيشنال</li></ul></div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>هل العقد مقبول لدى الجهات الرسمية؟</span><i></i></button><div class="faq-a"><div>نعم، العقد موثق ويُقدم إلى مصلحة الضرائب والسجل التجاري والهيئة العامة للاستثمار والتأمينات الاجتماعية.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>ماذا يحدث إذا جاءت لجنة معاينة؟</span><i></i></button><div class="faq-a"><div>يستقبلها فريقنا في المقر، ونوثق نتيجة الزيارة ونبلغك بها فورًا.</div></div></div></div></div><div class="faq-group rv"><h2>الضرائب والمحاسبة</h2><div class="faq"><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>ما الإقرارات التي يجب تقديمها؟</span><i></i></button><div class="faq-a"><div>حسب نشاطك:<ul><li>إقرار القيمة المضافة شهريًا</li><li>إقرار الضريبة على المرتبات شهريًا</li><li>إقرار ضريبة الدخل سنويًا</li><li>نماذج الخصم والتحصيل تحت حساب الضريبة</li></ul></div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>ماذا أفعل إذا وصلتني غرامة أو مطالبة؟</span><i></i></button><div class="faq-a"><div>أرسلها إلينا مع تاريخ استلامها فورًا، لأن مواعيد الطعن محددة بالقانون. نراجع سببها ونعد التظلم أو الطعن ونحضر معك أمام اللجان.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>هل تقدمون إمساك الدفاتر؟</span><i></i></button><div class="faq-a"><div>نعم: اليومية والأستاذ والمخزون، والقوائم المالية الشهرية والسنوية، وميزان المراجعة والتسويات.</div></div></div></div></div><div class="faq-group rv"><h2>الأسعار والدفع</h2><div class="faq"><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>هل هناك عقود طويلة الأمد؟</span><i></i></button><div class="faq-a"><div>لا. باقات شهرية أو سنوية، مع إمكانية الترقية أو الإلغاء بإشعار قبل شهر، وخصم 20% على الدفع السنوي.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>ما طرق الدفع؟</span><i></i></button><div class="faq-a"><div><ul><li>تحويل بنكي</li><li>محافظ إلكترونية وفوري</li><li>شيكات للشركات</li><li>نقدًا في المقر</li></ul></div></div></div></div></div><div class="faq-group rv"><h2>أسئلة عامة</h2><div class="faq"><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>هل تخدمون المنطقة الاقتصادية لقناة السويس؟</span><i></i></button><div class="faq-a"><div>نعم، نقدم خدمات التأسيس والمحاسبة والضرائب والاستشارات للشركات العاملة في المنطقة الاقتصادية.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>هل الاستشارة الأولى مجانية؟</span><i></i></button><div class="faq-a"><div>نعم، استشارة أولى مدتها 30 دقيقة نحلل فيها احتياجك ونقترح الشكل القانوني والخدمات ونقدر التكلفة.</div></div></div><div class="faq-item"><button class="faq-q" aria-expanded="false"><span>كيف أتواصل معكم؟</span><i></i></button><div class="faq-a"><div>بالهاتف 01159844677 أو 01159866998، أو واتساب على 01159844677، أو البريد info@entersoft.tech، أو زيارة المقر: 107 شارع التحرير، الإسماعيلية أول، محافظة الإسماعيلية. من السبت إلى الخميس، 9 ص إلى 5 م.</div></div></div></div></div></div></section><section class="cta-band"><div class="container">
+  <div><h2>لم تجد إجابتك؟</h2><p>اسألنا مباشرة عبر واتساب أو الهاتف، وسنرد عليك في مواعيد العمل.</p></div>
+  <div class="acts on-dark"><a href="contact.html#consult" class="btn btn-brown">احجز استشارة</a><a href="https://wa.me/201159844677" target="_blank" rel="noopener" class="btn btn-line"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg> واتساب</a></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-brand">
+        <img src="assets/logo-light.svg" alt="ENTERSOFT" width="94" height="92">
+        <p>انترسوفت للحلول المتكاملة ودعم ريادة الأعمال، شركة ذات مسئولية محدودة. تأسيس الشركات والمكاتب الافتراضية والضرائب والتسويق والبرمجة، من مقر واحد في الإسماعيلية.</p>
       </div>
-      
-      <h1 class="page-header-title reveal-blur transition-delay-100">
-        الأسئلة <span class="text-gradient-emerald">الشائعة</span>
-      </h1>
-      
-      <p class="page-header-subtitle reveal-blur transition-delay-200">
-        إجابات شاملة على أكثر الأسئلة تكراراً من عملائنا. إذا لم تجد إجابتك، لا تتردد في التواصل معنا.
-      </p>
+      <div><h4>الخدمات</h4><ul><li><a href="service-company-formation.html">تأسيس الشركات</a></li><li><a href="service-virtual-office.html">المكاتب الافتراضية</a></li><li><a href="service-tax-accounting.html">الضرائب والمحاسبة</a></li><li><a href="service-marketing.html">التسويق الرقمي</a></li><li><a href="service-digital.html">البرمجة والتحول الرقمي</a></li></ul></div>
+      <div><h4>الشركة</h4><ul><li><a href="about.html">من نحن</a></li><li><a href="pricing.html">الأسعار</a></li><li><a href="calculator.html">حاسبة التوفير</a></li><li><a href="faq.html">الأسئلة الشائعة</a></li><li><a href="contact.html">تواصل معنا</a></li></ul></div>
+      <div><h4>التواصل</h4><ul>
+        <li>107 شارع التحرير، الإسماعيلية أول، محافظة الإسماعيلية</li>
+        <li><a href="tel:+201159844677" class="ltr">01159844677</a> · <a href="tel:+201159866998" class="ltr">01159866998</a></li>
+        <li><a href="mailto:info@entersoft.tech">info@entersoft.tech</a></li>
+        <li><a href="https://wa.me/201159844677" target="_blank" rel="noopener">واتساب</a></li>
+      </ul></div>
     </div>
-  </section>
-
-  <!-- Search Box -->
-  <section class="py-8 px-6 lg:px-12">
-    <div class="container">
-      <div class="max-w-2xl mx-auto reveal-blur">
-        <div class="relative">
-          <input type="text" id="faqSearch" placeholder="ابحث في الأسئلة..." class="input-field pr-12">
-          <svg class="absolute top-1/2 right-4 -translate-y-1/2 text-neutral-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"/>
-            <path d="M21 21l-4.35-4.35"/>
-          </svg>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Categories -->
-  <section class="py-16 px-6 lg:px-12">
-    <div class="container">
-      <div class="max-w-4xl mx-auto">
-        
-        <!-- Category 1: Company Formation -->
-        <div class="mb-12 reveal-blur">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 rounded-lg bg-emerald/10 border border-emerald/20 flex items-center justify-center">
-              <span class="text-emerald">🏢</span>
-            </div>
-            <h2 class="text-2xl font-bold">تأسيس الشركات</h2>
-          </div>
-          
-          <div class="space-y-3">
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>ما هي أنواع الشركات التي يمكنني تأسيسها؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  يمكنك تأسيس عدة أشكال قانونية حسب احتياجاتك:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li><strong>منشأة فردية:</strong> مناسبة للأفراد الذين يمارسون نشاطاً تجارياً بمفردهم</li>
-                    <li><strong>شركة ذات مسئولية محدودة (ذ.م.م):</strong> الأكثر شيوعاً، تحمي أصولك الشخصية</li>
-                    <li><strong>شركة مساهمة:</strong> للشركات الكبيرة التي ترغب في طرح أسهمها</li>
-                    <li><strong>شركة توصية:</strong> تجمع بين شركاء متضامنين وشركاء مساهمين</li>
-                  </ul>
-                  فريقنا القانوني يساعدك في اختيار الشكل الأنسب لنشاطك.
-                </div>
-              </div>
-            </div>
-            
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>كم تستغرق عملية تأسيس الشركة؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  تعتمد المدة على الشكل القانوني المختار:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li><strong>منشأة فردية:</strong> 3-5 أيام عمل</li>
-                    <li><strong>شركة ذات مسئولية محدودة:</strong> 7-14 يوم عمل</li>
-                    <li><strong>شركة مساهمة:</strong> 21-30 يوم عمل</li>
-                  </ul>
-                  نحن نسعى دائماً لتسريع الإجراءات قدر الإمكان من خلال شبكة علاقاتنا القوية مع الجهات الحكومية.
-                </div>
-              </div>
-            </div>
-            
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>ما هي المستندات المطلوبة للتأسيس؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  المستندات الأساسية تشمل:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li>صورة البطاقة الشخصية (للمنشأة الفردية)</li>
-                    <li>عقد إيجار موثق أو عقد ملكية المقر</li>
-                    <li>عقد الشركة (للشركات)</li>
-                    <li>شهادة عدم مزاولة المهنة (للمهن المنظمة)</li>
-                    <li>الموافقات الأمنية (للأنشطة الخاصة)</li>
-                  </ul>
-                  نتولى نحن تجهيز كافة المستندات والنماذج الرسمية نيابة عنك.
-                </div>
-              </div>
-            </div>
-            
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>هل يمكنني تأسيس شركة بدون مقر فعلي؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  نعم! من خلال خدمة المكاتب الافتراضية، يمكنك الحصول على عنوان قانوني موثق معتمد من مصلحة الضرائب والسجل التجاري. العقد يُقبل في جميع الجهات الرسمية، ويوفر عليك تكاليف الإيجار الباهظة. نوفر أيضاً خدمة استقبال المعاينات ولجان الضرائب نيابة عنك.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Category 2: Virtual Office -->
-        <div class="mb-12 reveal-blur transition-delay-100">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 rounded-lg bg-cyan/10 border border-cyan/20 flex items-center justify-center">
-              <span class="text-cyan">🏠</span>
-            </div>
-            <h2 class="text-2xl font-bold">المكاتب الافتراضية</h2>
-          </div>
-          
-          <div class="space-y-3">
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>ما هو المكتب الافتراضي بالضبط؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  المكتب الافتراضي هو عنوان قانوني فاخر تستخدمه لتسجيل شركتك رسمياً، دون الحاجة لاستئجار مكتب فعلي. يشمل:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li>عقد إيجار موثق ومعتمد من الضرائب</li>
-                    <li>استقبال البريد والمعاملات الرسمية</li>
-                    <li>استقبال لجان المعاينة والضرائب</li>
-                    <li>قاعات اجتماعات مجهزة للاستخدام عند الحاجة</li>
-                    <li>رقم هاتف وسكرتارية للرد على المكالمات</li>
-                  </ul>
-                  كل هذا بجزء بسيط من تكلفة المكتب التقليدي.
-                </div>
-              </div>
-            </div>
-            
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>هل عقد الإيجار الافتراضي مقبول قانونياً؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  نعم، 100%. العقود التي نوفرها موثقة ومعتمدة من:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li>مصلحة الضرائب المصرية</li>
-                    <li>السجل التجاري</li>
-                    <li>هيئة الاستثمار</li>
-                    <li>التأمينات الاجتماعية</li>
-                  </ul>
-                  لدينا خبرة سنوات في التعامل مع لجان الفحص، والعقود تُقبل دون أي مشاكل.
-                </div>
-              </div>
-            </div>
-            
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>ماذا يحدث إذا جاءت لجنة معاينة؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  فريقنا المتخصص يتولى استقبال لجان المعاينة نيابة عنك. لدينا:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li>موظفون مدربون على التعامل مع الجهات الرسمية</li>
-                    <li>قاعات اجتماعات مجهزة لاستقبال اللجان</li>
-                    <li>توثيق كامل لنتائج المعاينة</li>
-                    <li>إخطار فوري لك بنتائج الزيارة</li>
-                  </ul>
-                  لا داعي للقلق، نحن نتولى كل شيء باحترافية.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Category 3: Tax & Accounting -->
-        <div class="mb-12 reveal-blur transition-delay-200">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 rounded-lg bg-orange/10 border border-orange/20 flex items-center justify-center">
-              <span class="text-orange">📊</span>
-            </div>
-            <h2 class="text-2xl font-bold">الضرائب والمحاسبة</h2>
-          </div>
-          
-          <div class="space-y-3">
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>ما هي الإقرارات الضريبية التي يجب تقديمها؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  حسب نشاطك، قد تحتاج لتقديم:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li><strong>إقرار ضريبة القيمة المضافة:</strong> شهري أو ربع سنوي</li>
-                    <li><strong>إقرار ضريبة الدخل السنوي:</strong> خلال 4 أشهر من نهاية السنة</li>
-                    <li><strong>إقرار الضرائب على المرتبات:</strong> شهري</li>
-                    <li><strong>إقرارات خصم الضرائب من المنبع:</strong> حسب المعاملات</li>
-                  </ul>
-                  فريقنا يتولى تقديم كل الإقرارات في مواعيدها لتجنب الغرامات.
-                </div>
-              </div>
-            </div>
-            
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>ماذا لو جاءتني غرامة ضريبية؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  لا تقلق! فريقنا القانوني والمحاسبي:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li>يحلل سبب الغرامة بدقة</li>
-                    <li>يتقدم بالتظلمات والاعتراضات القانونية</li>
-                    <li>يمثلك أمام لجان الفحص والمحاكم الضريبية</li>
-                    <li>يسعى لتقليل الغرامة أو إلغائها بالكامل</li>
-                  </ul>
-                  لدينا سجل حافل في تقليل الغرامات بنسب تصل إلى 70-90% في كثير من الحالات.
-                </div>
-              </div>
-            </div>
-            
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>هل تقدمون خدمات إمساك الدفاتر؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  نعم، نقدم خدمات محاسبية متكاملة تشمل:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li>إمساك دفاتر المحاسبة (يومية، أستاذ، مخزون)</li>
-                    <li>إعداد القوائم المالية الشهرية والسنوية</li>
-                    <li>ميزان المراجعة والتسويات</li>
-                    <li>تقارير التحليل المالي</li>
-                    <li>إعداد الميزانية السنوية</li>
-                  </ul>
-                  نستخدم أحدث البرامج المحاسبية المعتمدة من مصلحة الضرائب.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Category 4: Pricing & Packages -->
-        <div class="mb-12 reveal-blur transition-delay-300">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 rounded-lg bg-emerald/10 border border-emerald/20 flex items-center justify-center">
-              <span class="text-emerald">💰</span>
-            </div>
-            <h2 class="text-2xl font-bold">الأسعار والباقات</h2>
-          </div>
-          
-          <div class="space-y-3">
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>هل هناك عقود طويلة الأمد؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  لا، نحن مرنون تماماً:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li>باقات شهرية بدون التزام طويل</li>
-                    <li>إمكانية الترقية أو التخفيض في أي وقت</li>
-                    <li>إلغاء الخدمة بإشعار شهر واحد</li>
-                    <li>خصومات خاصة للالتزام السنوي (20% توفير)</li>
-                  </ul>
-                  نريدك أن تبقى معنا لأنك راضٍ عن الخدمة، وليس بسبب عقد ملزم.
-                </div>
-              </div>
-            </div>
-            
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>هل الأسعار تشمل كل شيء؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  نعم، أسعارنا شفافة تماماً:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li>لا توجد رسوم خفية أو مفاجآت</li>
-                    <li>كل ما هو مذكور في الباقة مشمول</li>
-                    <li>الخدمات الإضافية اختيارية ومذكورة أسعارها</li>
-                    <li>فواتير شهرية واضحة ومفصلة</li>
-                  </ul>
-                  ما تراه هو ما تدفعه، بدون أي مفاجآت.
-                </div>
-              </div>
-            </div>
-            
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>ما هي طرق الدفع المتاحة؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  نوفر عدة طرق دفع لراحتك:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li>تحويل بنكي</li>
-                    <li>بطاقات ائتمان (Visa, MasterCard)</li>
-                    <li>محافظ إلكترونية (Vodafone Cash, Fawry)</li>
-                    <li>شيكات بنكية (للشركات)</li>
-                    <li>دفع نقدي في مقرنا</li>
-                  </ul>
-                  جميع المعاملات المالية مؤمنة ومشفرة.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <!-- Category 5: General -->
-        <div class="reveal-blur transition-delay-400">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-10 h-10 rounded-lg bg-cyan/10 border border-cyan/20 flex items-center justify-center">
-              <span class="text-cyan">❓</span>
-            </div>
-            <h2 class="text-2xl font-bold">أسئلة عامة</h2>
-          </div>
-          
-          <div class="space-y-3">
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>هل تخدمون المنطقة الاقتصادية لقناة السويس؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  نعم، بكل فخر! نحن من أوائل المكاتب التي تقدم خدمات متخصصة للشركات العاملة في المنطقة الاقتصادية لقناة السويس. نوفر:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li>عناوين قانونية في المنطقة الاقتصادية</li>
-                    <li>خبرة في إجراءات الهيئة العامة للمنطقة</li>
-                    <li>خدمات محاسبية وضريبية متخصصة</li>
-                    <li>استشارات قانونية للاستثمار في المنطقة</li>
-                  </ul>
-                  نفهم خصوصية المنطقة ومتطلباتها الخاصة.
-                </div>
-              </div>
-            </div>
-            
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>كيف أتواصل معكم؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  عدة طرق للتواصل:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li><strong>الهاتف:</strong> +20 115 984 4677 / +20 115 986 6998</li>
-                    <li><strong>الواتساب:</strong> +20 115 984 4677</li>
-                    <li><strong>البريد الإلكتروني:</strong> info@entersoft.tech</li>
-                    <li><strong>زيارة المقر:</strong> 107 شارع التحرير، أول الإسماعيلية</li>
-                    <li><strong>نموذج التواصل:</strong> عبر صفحة اتصل بنا</li>
-                  </ul>
-                  فريقنا متاح من السبت إلى الخميس، 9 صباحاً - 5 مساءً.
-                </div>
-              </div>
-            </div>
-            
-            <div class="faq-item">
-              <button class="faq-question">
-                <span>هل تقدمون استشارات مجانية؟</span>
-                <div class="faq-icon">+</div>
-              </button>
-              <div class="faq-answer">
-                <div class="faq-answer-content">
-                  نعم! نقدم استشارة مجانية مدتها 30 دقيقة تشمل:
-                  <ul class="list-disc pr-6 mt-2 space-y-1">
-                    <li>تحليل احتياجات نشاطك</li>
-                    <li>توصيات بالشكل القانوني المناسب</li>
-                    <li>تقدير التكاليف المتوقعة</li>
-                    <li>خطة عمل مبدئية</li>
-                  </ul>
-                  احجز استشارتك المجانية الآن عبر صفحة اتصل بنا أو الواتساب.
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-      </div>
-    </div>
-  </section>
-
-  <!-- Still Have Questions -->
-  <section class="py-24 px-6 lg:px-12">
-    <div class="container">
-      <div class="glass-card p-12 text-center relative overflow-hidden reveal-blur">
-        <div class="absolute inset-0 bg-gradient-radial pointer-events-none"></div>
-        <div class="relative z-10">
-          <div class="w-20 h-20 rounded-full bg-emerald/10 border border-emerald/20 flex items-center justify-center mx-auto mb-6">
-            <span class="text-3xl">💬</span>
-          </div>
-          <h2 class="text-3xl lg:text-4xl font-bold mb-4">
-            لم تجد إجابتك؟
-          </h2>
-          <p class="text-xl text-neutral-400 mb-8 max-w-2xl mx-auto">
-            فريقنا جاهز للإجابة على أي سؤال. تواصل معنا الآن.
-          </p>
-          <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="contact.html" class="btn btn-gradient-emerald btn-xl">
-              تواصل معنا
-            </a>
-            <a href="https://wa.me/201159844677" class="btn btn-secondary btn-xl">
-              💬 واتساب مباشر
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="flex items-center gap-3 mb-4">
-          <div class="flex items-center justify-center w-10 h-10 rounded-lg bg-emerald/20">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M3 21V7L12
+    <div class="f-bottom"><span>© 2026 ENTERSOFT L.L.C. جميع الحقوق محفوظة.</span><span>الإسماعيلية، مصر</span></div>
+  </div>
+</footer>
+<a href="https://wa.me/201159844677" class="wa-float" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06 0 1.22.89 2.39 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span>واتساب</span></a>
+<button class="to-top" id="toTop" aria-label="العودة لأعلى الصفحة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<script src="script.js?v=20261203"></script>
+</body>
+</html>
